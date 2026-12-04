@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { CalendarDays, Check, Clock, Info } from 'lucide-react';
 import { Card } from '@/src/shared/components/ui/Card';
 import { Badge } from '@/src/shared/components/ui/Badge';
+import { getLocalDateString } from '@/src/features/consumption/utils/dateHelpers';
 
 interface ActiveBlisterStripWidgetProps {
   streakCount: number;
@@ -9,10 +10,6 @@ interface ActiveBlisterStripWidgetProps {
   consecutiveDates?: string[];
   completedDates?: string[];
 }
-
-const getLocalDateString = (date: Date) => {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(date);
-};
 
 export const ActiveBlisterStripWidget: React.FC<ActiveBlisterStripWidgetProps> = ({
   streakCount,

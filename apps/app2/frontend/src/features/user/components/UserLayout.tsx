@@ -55,7 +55,7 @@ export default function UserLayout({ children }: UserLayoutProps) {
         </div>
 
         {/* Main Content Area */}
-        <main className='flex-1 min-w-0 w-full max-w-full md:max-w-7xl mx-auto px-4 py-5 pb-24 md:p-8 md:pb-12 min-h-screen box-border'>
+        <main className='flex-1 min-w-0 w-full max-w-full md:max-w-7xl mx-auto px-4 py-5 pb-24 md:p-8 md:pb-12 box-border'>
           {pathname !== '/user/dashboard' && urgentReminder && (
             <div className='mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#FAF0EC] border border-[#F3DBD3] text-[#182220] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3'>
               <div className='flex items-start sm:items-center gap-2.5 min-w-0'>

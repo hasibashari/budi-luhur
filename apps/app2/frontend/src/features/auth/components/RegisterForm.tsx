@@ -47,8 +47,8 @@ function getPasswordStrength(pwd: string): PasswordStrength {
   return {
     score: 3,
     label: 'Kuat',
-    colorClass: 'bg-[#0D9488]',
-    textColorClass: 'text-[#0D9488]',
+    colorClass: 'bg-[#115E59]',
+    textColorClass: 'text-[#115E59]',
   };
 }
 

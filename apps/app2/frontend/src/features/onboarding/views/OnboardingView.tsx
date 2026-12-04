@@ -101,7 +101,7 @@ export function OnboardingView({ initialShowSplash = true }: OnboardingViewProps
   }
 
   return (
-    <div className='h-[100dvh] max-h-[100dvh] bg-[#FAF8F5] flex items-center justify-center p-0 sm:p-4 md:p-6 select-none overflow-hidden box-border'>
+    <div className='min-h-[100dvh] bg-[#FAF8F5] flex items-center justify-center p-0 sm:p-4 md:p-6 select-none overflow-x-hidden overflow-y-auto box-border'>
       {/* Account Deletion Confirmation Toast */}
       {deletedBanner && (
         <div className='fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#182220] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-[#42524E] max-w-[90vw]'>
@@ -115,7 +115,7 @@ export function OnboardingView({ initialShowSplash = true }: OnboardingViewProps
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className='w-full h-[100dvh] max-h-[100dvh] sm:h-auto sm:min-h-[580px] sm:max-h-[680px] max-w-full sm:max-w-md md:max-w-lg bg-white sm:rounded-3xl sm:border sm:border-[#E6E1D8] sm:shadow-sm flex flex-col justify-between p-5 sm:p-8 transition-all duration-300 relative z-10 box-border overflow-hidden'
+        className='w-full min-h-[100dvh] sm:min-h-[580px] sm:max-h-[90dvh] max-w-full sm:max-w-md md:max-w-lg bg-white sm:rounded-3xl sm:border sm:border-[#E6E1D8] sm:shadow-sm flex flex-col justify-between p-5 sm:p-8 transition-all duration-300 relative z-10 box-border overflow-y-auto'
       >
         {/* Top Header: Navigation Back, App Name/Logo at top, and Skip Button */}
         <div className='shrink-0 w-full flex items-center justify-between pt-safe pb-2'>

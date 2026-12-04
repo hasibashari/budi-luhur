@@ -143,11 +143,9 @@ export function AppRoutes() {
           <Route path='schedule' element={<ScheduleView />} />
           <Route path='history' element={<HistoryView />} />
           <Route path='notes' element={<NotesView />} />
-          <Route path='buddy' element={<Navigate to='/user/dashboard' replace />} />
           <Route path='education' element={<EducationView />} />
           <Route path='sadari' element={<SadariView />} />
           <Route path='education/:id' element={<ArticleDetailView />} />
-          <Route path='consultation' element={<Navigate to='/user/dashboard' replace />} />
           <Route path='profile' element={<ProfileView />} />
         </Route>
 

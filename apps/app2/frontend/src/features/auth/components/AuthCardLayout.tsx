@@ -13,7 +13,7 @@ const PREVIEW_DAYS = Array.from({ length: 14 }, (_, i) => ({
 
 export function AuthCardLayout({ children }: AuthCardLayoutProps) {
   return (
-    <div className='min-h-screen w-full flex bg-[#FAF8F5] relative overflow-hidden'>
+    <div className='min-h-screen w-full flex bg-[#FAF8F5] relative overflow-x-hidden'>
       {/* Top Left Home Navigation */}
       <div className='absolute top-5 sm:top-7 left-5 sm:left-8 z-20 flex items-center gap-2'>
         <a

@@ -1,6 +1,5 @@
 import React from 'react'
-import { clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { cn } from '@/src/shared/utils/cn'
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'hero' | 'blush' | 'flat'
@@ -35,14 +34,12 @@ export function Card({
 
   return (
     <div
-      className={twMerge(
-        clsx(
-          baseStyles,
-          paddingStyles[padding],
-          variantStyles[variant as keyof typeof variantStyles] || variantStyles.default,
-          hoverable && 'hover:shadow-sm hover:border-[#0D9488]/40 hover:-translate-y-0.5',
-          className
-        )
+      className={cn(
+        baseStyles,
+        paddingStyles[padding],
+        variantStyles[variant as keyof typeof variantStyles] || variantStyles.default,
+        hoverable && 'hover:shadow-sm hover:border-[#115E59]/40 hover:-translate-y-0.5',
+        className
       )}
       {...props}
     >

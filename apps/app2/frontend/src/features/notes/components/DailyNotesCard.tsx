@@ -409,6 +409,4 @@ export const DailyNotesCard: React.FC<DailyNotesCardProps> = ({
 };
 
 // Backward compatibility alias
-export const SymptomHealthCard = DailyNotesCard;
-
 export default DailyNotesCard;

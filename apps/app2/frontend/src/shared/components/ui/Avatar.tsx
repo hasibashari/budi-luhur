@@ -111,7 +111,7 @@ export function Avatar({
             {initials}
           </div>
         ) : (
-          <div className='w-full h-full flex items-center justify-center bg-[#F0FDFA] text-[#0D9488]'>
+          <div className='w-full h-full flex items-center justify-center bg-[#E6F2F0] text-[#115E59]'>
             <User size={config.iconSize} />
           </div>
         )}

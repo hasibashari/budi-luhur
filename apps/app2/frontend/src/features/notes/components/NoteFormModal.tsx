@@ -11,9 +11,6 @@ export interface NoteFormModalProps {
   isSaving?: boolean;
 }
 
-// Backward compatibility alias
-export type SymptomFormModalProps = NoteFormModalProps;
-
 export function NoteFormModal({
   isOpen,
   onClose,
@@ -106,6 +103,4 @@ export function NoteFormModal({
 }
 
 // Backward compatibility alias
-export const SymptomFormModal = NoteFormModal;
-
 export default NoteFormModal;

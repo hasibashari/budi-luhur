@@ -61,22 +61,22 @@ export default function AppSidebar({
           className='flex items-center gap-3 group min-w-0'
         >
           {BrandIcon ? (
-            <div className='w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0D9488] to-[#14B8A6] text-white flex items-center justify-center shadow-md shadow-teal-700/20 shrink-0 group-hover:scale-105 transition-transform'>
-              <BrandIcon size={20} />
+            <div className='w-9 h-9 rounded-xl bg-[#115E59] text-white flex items-center justify-center shrink-0'>
+              <BrandIcon size={18} />
             </div>
           ) : (
-            <div className='w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0D9488] to-[#14B8A6] text-white flex items-center justify-center text-lg shadow-md shadow-teal-700/20 shrink-0 group-hover:scale-105 transition-transform'>
-              🌸
+            <div className='w-9 h-9 rounded-xl bg-[#115E59] text-white flex items-center justify-center text-sm font-bold shrink-0'>
+              P
             </div>
           )}
           <div className='flex flex-col min-w-0'>
             <div className='flex items-center gap-1.5'>
-              <span className='font-extrabold text-base text-[#24354D] leading-tight truncate'>
+              <span className='font-display font-semibold text-base text-[#182220] leading-tight truncate'>
                 {brandTitle}
               </span>
               {badge}
             </div>
-            <span className='text-[11px] font-bold text-[#0D9488] uppercase tracking-wider leading-tight'>
+            <span className='text-[11px] font-medium text-[#115E59] leading-tight'>
               {brandSubtitle}
             </span>
           </div>
@@ -106,15 +106,15 @@ export default function AppSidebar({
               key={item.name}
               to={item.href}
               onClick={onMobileClose}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 select-none ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-150 select-none ${
                 isActive
-                  ? 'bg-[#F0FDFA] text-[#0D9488] font-bold shadow-xs border-l-2 border-[#0D9488]'
-                  : 'text-[#4A5E78] hover:bg-[#F0FDFA] hover:text-[#0D9488]'
+                  ? 'bg-[#E6F2F0] text-[#115E59] font-semibold'
+                  : 'text-[#42524E] hover:bg-[#FAF8F5] hover:text-[#115E59]'
               }`}
             >
               <Icon
                 size={18}
-                className={isActive ? 'text-[#0D9488] shrink-0' : 'text-[#7E92AB] shrink-0'}
+                className={isActive ? 'text-[#115E59] shrink-0' : 'text-[#72827E] shrink-0'}
               />
               <span className='truncate'>{item.name}</span>
             </Link>

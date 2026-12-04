@@ -2,8 +2,12 @@
  * Utility helpers for Date formatting and localization in Monitoring & Consumption
  */
 
+export function getLocalDateString(date: Date): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(date);
+}
+
 export function getTodayDateString(): string {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+  return getLocalDateString(new Date());
 }
 
 export function formatShortDate(dateStr: string): string {

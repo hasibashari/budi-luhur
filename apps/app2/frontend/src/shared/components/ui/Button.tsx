@@ -1,6 +1,5 @@
 import React from 'react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { cn } from '@/src/shared/utils/cn';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;
@@ -52,15 +51,13 @@ export function Button({
 
   return (
     <button
-      className={twMerge(
-        clsx(
-          baseStyles,
-          sizeStyles[size],
-          shapeStyles[shape],
-          variantStyles[variant],
-          fullWidth && 'w-full',
-          className,
-        ),
+      className={cn(
+        baseStyles,
+        sizeStyles[size],
+        shapeStyles[shape],
+        variantStyles[variant],
+        fullWidth && 'w-full',
+        className,
       )}
       disabled={disabled || loading}
       {...props}

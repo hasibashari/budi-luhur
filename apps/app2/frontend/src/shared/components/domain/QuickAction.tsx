@@ -101,5 +101,4 @@ export function QuickAction({ className = '' }: QuickActionProps) {
   );
 }
 
-export const ClinicalQuickActions = QuickAction;
 export default QuickAction;

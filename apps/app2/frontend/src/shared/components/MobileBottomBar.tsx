@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, CalendarDays, BookOpen, Ribbon, User, FileText } from 'lucide-react';
+import { Home, CalendarDays, BookOpen, Ribbon, FileText } from 'lucide-react';
 
 export interface BottomNavItem {
   name: string;
@@ -14,7 +14,6 @@ export const USER_BOTTOM_NAV_ITEMS: BottomNavItem[] = [
   { name: 'Catatan', href: '/user/notes', icon: FileText },
   { name: 'Edukasi', href: '/user/education', icon: BookOpen },
   { name: 'SADARI', href: '/user/sadari', icon: Ribbon },
-  { name: 'Profil', href: '/user/profile', icon: User },
 ];
 
 export interface MobileBottomBarProps {
@@ -50,7 +49,7 @@ export default function MobileBottomBar({ items = USER_BOTTOM_NAV_ITEMS }: Mobil
             <Link
               key={item.name}
               to={item.href}
-              className={`flex flex-col items-center justify-center flex-1 min-w-0 max-w-[64px] h-full py-1 px-0.5 sm:px-1 rounded-xl transition-colors duration-150 relative select-none ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 max-w-[72px] h-full py-1 px-1 rounded-xl transition-colors duration-150 relative select-none ${
                 isActive ? 'text-[#115E59]' : 'text-[#72827E] hover:text-[#115E59]'
               }`}
             >
