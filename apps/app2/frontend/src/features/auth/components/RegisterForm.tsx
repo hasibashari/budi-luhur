@@ -117,17 +117,24 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
       });
 
       if (res.success) {
-        setSuccessMessage(
-          res.message ||
-            'Pendaftaran berhasil! Akun Anda siap digunakan. Mengalihkan ke halaman Masuk...',
-        );
-        setTimeout(() => {
-          if (onSwitchTab) {
-            onSwitchTab();
-          } else {
-            navigate('/auth/login?registered=true');
-          }
-        }, 1600);
+        if (res.user && res.redirectTo) {
+          setSuccessMessage('Akun Anda aktif. Mengarahkan ke pengaturan awal...');
+          setTimeout(() => {
+            navigate(res.redirectTo || '/user/setup', { replace: true });
+          }, 500);
+        } else {
+          setSuccessMessage(
+            res.message ||
+              'Pendaftaran berhasil! Akun Anda siap digunakan. Mengalihkan ke halaman Masuk...',
+          );
+          setTimeout(() => {
+            if (onSwitchTab) {
+              onSwitchTab();
+            } else {
+              navigate('/auth/login?registered=true');
+            }
+          }, 1200);
+        }
       } else {
         setErrorMessage(res.error || 'Gagal mendaftarkan akun. Silakan coba lagi.');
       }
@@ -142,18 +149,18 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
     <div className='w-full'>
       {!hideHeader && (
         <div className='mb-6 text-left'>
-          <h2 className='text-2xl font-extrabold text-[#0F172A] tracking-tight mb-1'>
-            Daftar Akun Pilluna
-          </h2>
-          <p className='text-xs sm:text-sm text-[#334155]'>
-            Daftarkan akun untuk mulai memantau jadwal minum pil KB & kesehatan reproduksi.
+          <h1 className='font-display text-2xl sm:text-[28px] font-semibold text-[#182220] tracking-tight mb-1.5'>
+            Buat akun Pilluna
+          </h1>
+          <p className='text-sm text-[#42524E] leading-relaxed'>
+            Daftar sekali untuk mulai mencatat jadwal pil KB Anda — langsung aktif tanpa menunggu persetujuan.
           </p>
         </div>
       )}
 
       {errorMessage && (
-        <div className='mb-4 p-3.5 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in'>
-          <AlertCircle size={16} className='text-[#DC2626] shrink-0' />
+        <div className='mb-4 p-3.5 rounded-xl bg-[#FAF0EC] border border-[#F3DBD3] text-[#A85840] text-xs sm:text-sm font-medium flex items-center gap-2.5'>
+          <AlertCircle size={16} className='text-[#C26D53] shrink-0' />
           <span>
             {typeof errorMessage === 'string'
               ? errorMessage
@@ -163,55 +170,39 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
       )}
 
       {successMessage && (
-        <div className='mb-4 p-4 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] text-xs sm:text-sm font-medium flex flex-col gap-2 animate-scale-up'>
-          <div className='flex items-center gap-2 font-bold text-[#0D9488] text-sm'>
-            <CheckCircle2 size={18} className='text-[#0D9488] shrink-0' />
-            <span>Pendaftaran Berhasil!</span>
+        <div className='mb-4 p-4 rounded-xl bg-[#E6F2F0] border border-[#D3EAE6] text-[#115E59] text-xs sm:text-sm font-medium flex flex-col gap-2'>
+          <div className='flex items-center gap-2 font-semibold text-[#115E59] text-sm'>
+            <CheckCircle2 size={18} className='text-[#115E59] shrink-0' />
+            <span>Akun Aktif</span>
           </div>
-          <p className='text-[#0F172A] leading-relaxed'>{successMessage}</p>
-          <div className='pt-1 flex items-center justify-end'>
-            <button
-              type='button'
-              onClick={() => {
-                if (onSwitchTab) onSwitchTab();
-                else navigate('/auth/login?registered=true');
-              }}
-              className='text-xs font-bold text-[#0D9488] hover:underline cursor-pointer inline-flex items-center gap-1'
-            >
-              Masuk Sekarang <ArrowRight size={13} />
-            </button>
-          </div>
+          <p className='text-[#182220] leading-relaxed'>{successMessage}</p>
         </div>
       )}
 
       {!successMessage && (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-3.5'>
           <div>
-            <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>Nama Lengkap</label>
+            <label className='text-xs font-semibold text-[#182220] mb-1.5 block'>Nama Lengkap</label>
             <div className='relative flex items-center'>
-              <div className='absolute left-3.5 w-8 h-8 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488]'>
-                <User size={15} />
-              </div>
+              <User size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 type='text'
-                placeholder='Ny. Anisa Rahmawati'
+                placeholder='Anisa Rahmawati'
                 value={name}
                 onChange={e => setName(e.target.value)}
                 required
                 autoComplete='name'
-                className='w-full bg-white text-sm text-[#0F172A] rounded-full border border-slate-200 pl-13 pr-4 py-2.5 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+                className='w-full bg-white text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-4 py-2.5 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
               />
             </div>
           </div>
 
           <div>
-            <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>
-              Alamat Email Aktif
+            <label className='text-xs font-semibold text-[#182220] mb-1.5 block'>
+              Alamat Email
             </label>
             <div className='relative flex items-center'>
-              <div className='absolute left-3.5 w-8 h-8 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488]'>
-                <Mail size={15} />
-              </div>
+              <Mail size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 type='email'
                 placeholder='nama@gmail.com'
@@ -219,32 +210,30 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
                 onChange={e => setEmail(e.target.value)}
                 required
                 autoComplete='email'
-                className='w-full bg-white text-sm text-[#0F172A] rounded-full border border-slate-200 pl-13 pr-4 py-2.5 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+                className='w-full bg-white text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-4 py-2.5 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
               />
             </div>
           </div>
 
           <div>
-            <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>
-              Kata Sandi (Minimal 6 karakter)
+            <label className='text-xs font-semibold text-[#182220] mb-1.5 block'>
+              Kata Sandi (minimal 6 karakter)
             </label>
             <div className='relative flex items-center'>
-              <div className='absolute left-3.5 w-8 h-8 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488]'>
-                <Lock size={15} />
-              </div>
+              <Lock size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder='••••••••'
+                placeholder='Buat kata sandi'
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
                 autoComplete='new-password'
-                className='w-full bg-white text-sm text-[#0F172A] rounded-full border border-slate-200 pl-13 pr-11 py-2.5 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+                className='w-full bg-white text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-11 py-2.5 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
               />
               <button
                 type='button'
                 onClick={() => setShowPassword(!showPassword)}
-                className='absolute right-3.5 text-slate-400 hover:text-slate-600 cursor-pointer p-1'
+                className='absolute right-3.5 text-[#72827E] hover:text-[#182220] cursor-pointer p-1'
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -252,27 +241,27 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
             </div>
 
             {password.length > 0 && (
-              <div className='mt-2 px-1 flex flex-col gap-1.5 animate-fade-in'>
+              <div className='mt-2 px-0.5 flex flex-col gap-1.5'>
                 <div className='flex items-center justify-between text-[11px]'>
-                  <span className='text-slate-500 font-medium'>Kekuatan Sandi:</span>
-                  <span className={`font-bold ${passwordStrength.textColorClass}`}>
+                  <span className='text-[#72827E] font-medium'>Kekuatan sandi:</span>
+                  <span className={`font-semibold ${passwordStrength.textColorClass}`}>
                     {passwordStrength.label}
                   </span>
                 </div>
                 <div className='flex items-center gap-1.5 w-full'>
                   <div
-                    className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 1 ? passwordStrength.colorClass : 'bg-slate-200'
+                    className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                      passwordStrength.score >= 1 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                   <div
-                    className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 2 ? passwordStrength.colorClass : 'bg-slate-200'
+                    className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                      passwordStrength.score >= 2 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                   <div
-                    className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 3 ? passwordStrength.colorClass : 'bg-slate-200'
+                    className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                      passwordStrength.score >= 3 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                 </div>
@@ -281,21 +270,20 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
           </div>
 
           <div>
-            <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>
+            <label className='text-xs font-semibold text-[#182220] mb-1.5 block'>
               Konfirmasi Kata Sandi
             </label>
             <div className='relative flex items-center'>
-              <div
-                className={`absolute left-3.5 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+              <Lock
+                size={16}
+                className={`absolute left-3.5 pointer-events-none ${
                   isPasswordMatch
-                    ? 'bg-emerald-50 text-emerald-600'
+                    ? 'text-[#115E59]'
                     : isPasswordMismatch
-                      ? 'bg-rose-50 text-rose-500'
-                      : 'bg-[#F0FDFA] text-[#0D9488]'
+                      ? 'text-[#C26D53]'
+                      : 'text-[#72827E]'
                 }`}
-              >
-                <Lock size={15} />
-              </div>
+              />
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder='Ulangi kata sandi'
@@ -303,18 +291,18 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
                 onChange={e => setConfirmPassword(e.target.value)}
                 required
                 autoComplete='new-password'
-                className={`w-full bg-white text-sm text-[#0F172A] rounded-full border pl-13 pr-11 py-2.5 outline-none transition-all shadow-2xs ${
+                className={`w-full bg-white text-sm text-[#182220] rounded-xl border pl-10 pr-11 py-2.5 outline-none transition-colors placeholder:text-[#A9A295] ${
                   isPasswordMatch
-                    ? 'border-emerald-400 focus:border-emerald-500 ring-2 ring-emerald-500/15'
+                    ? 'border-[#115E59] focus:border-[#115E59] ring-2 ring-[#115E59]/15'
                     : isPasswordMismatch
-                      ? 'border-rose-300 focus:border-rose-500 ring-2 ring-rose-500/15'
-                      : 'border-slate-200 focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15'
+                      ? 'border-[#C26D53] focus:border-[#C26D53] ring-2 ring-[#C26D53]/15'
+                      : 'border-[#E6E1D8] focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15'
                 }`}
               />
               <button
                 type='button'
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className='absolute right-3.5 text-slate-400 hover:text-slate-600 cursor-pointer p-1'
+                className='absolute right-3.5 text-[#72827E] hover:text-[#182220] cursor-pointer p-1'
                 aria-label={
                   showConfirmPassword
                     ? 'Sembunyikan konfirmasi kata sandi'
@@ -326,52 +314,55 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
             </div>
 
             {isPasswordMatch && (
-              <div className='flex items-center gap-1.5 mt-1.5 px-1 text-[11px] font-semibold text-emerald-600 animate-fade-in'>
-                <CheckCircle2 size={13} className='text-emerald-500 shrink-0' />
+              <div className='flex items-center gap-1.5 mt-1.5 px-0.5 text-[11px] font-medium text-[#115E59]'>
+                <CheckCircle2 size={13} className='text-[#115E59] shrink-0' />
                 <span>Kata sandi cocok</span>
               </div>
             )}
 
             {isPasswordMismatch && (
-              <div className='flex items-center gap-1.5 mt-1.5 px-1 text-[11px] font-medium text-rose-500 animate-fade-in'>
-                <AlertCircle size={13} className='text-rose-500 shrink-0' />
+              <div className='flex items-center gap-1.5 mt-1.5 px-0.5 text-[11px] font-medium text-[#C26D53]'>
+                <AlertCircle size={13} className='text-[#C26D53] shrink-0' />
                 <span>Kata sandi belum cocok</span>
               </div>
             )}
           </div>
 
-          <div className='flex items-center justify-between flex-wrap gap-2 mt-2 pt-1'>
+          <button
+            type='submit'
+            disabled={loading}
+            className='mt-2 w-full py-3 px-5 bg-[#115E59] hover:bg-[#0F4C47] text-white rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50'
+          >
+            {loading ? (
+              <span>Mendaftarkan...</span>
+            ) : (
+              <>
+                <span>Buat Akun & Masuk</span>
+                <ArrowRight size={15} />
+              </>
+            )}
+          </button>
+
+          <div className='mt-2 text-center'>
             {onSwitchTab ? (
               <button
                 type='button'
                 onClick={onSwitchTab}
-                className='text-xs text-[#64748B] hover:text-[#0D9488] font-medium transition-colors cursor-pointer bg-transparent border-none p-0 inline-flex items-center gap-1'
+                className='text-xs sm:text-sm text-[#42524E] hover:text-[#115E59] font-medium transition-colors cursor-pointer bg-transparent border-none p-0'
               >
-                Sudah punya akun? <span className='font-bold text-[#0D9488]'>Masuk</span>
+                Sudah punya akun? <span className='font-semibold text-[#115E59]'>Masuk</span>
               </button>
             ) : (
-              <Link
-                to='/auth/login'
-                className='text-xs text-[#64748B] hover:text-[#0D9488] font-medium transition-colors inline-flex items-center gap-1'
-              >
-                Sudah punya akun? <span className='font-bold text-[#0D9488]'>Masuk</span>
-              </Link>
+              <p className='text-xs sm:text-sm text-[#42524E]'>
+                Sudah punya akun?{' '}
+                <Link
+                  to='/auth/login'
+                  className='font-semibold text-[#115E59] hover:text-[#0F4C47] underline decoration-[#D3EAE6] underline-offset-4 transition-colors'
+                >
+                  Masuk
+                </Link>
+              </p>
             )}
-
-            <button
-              type='submit'
-              disabled={loading}
-              className='px-6 py-2.5 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-full text-sm font-bold shadow-xs shadow-[#0D9488]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50'
-            >
-              {loading ? (
-                <span>Mendaftarkan...</span>
-              ) : (
-                <>
-                  <span>Daftar Sekarang</span>
-                  <ArrowRight size={15} />
-                </>
-              )}
-            </button>
           </div>
         </form>
       )}

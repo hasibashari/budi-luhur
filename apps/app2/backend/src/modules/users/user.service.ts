@@ -383,7 +383,7 @@ export class UserService {
         ]);
       }
 
-      // 4. Save Screening Answers & Verification Document if provided
+      // 4. Save Screening Answers & Verification Document if provided (auto-approved)
       if (data.document || data.screening) {
         const doc = data.document || {};
         const documentType = doc.documentType || 'KTP';
@@ -398,10 +398,10 @@ export class UserService {
         await client.query(
           `INSERT INTO user_verifications (
             id, user_id, status, screening_answers, document_type, document_file_name,
-            document_file_type, document_file_size, document_file_data, updated_at
-          ) VALUES ($1, $2, 'Pending', $3, $4, $5, $6, $7, $8, CURRENT_TIMESTAMP)
+            document_file_type, document_file_size, document_file_data, reviewed_at, updated_at
+          ) VALUES ($1, $2, 'Approved', $3, $4, $5, $6, $7, $8, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
           ON CONFLICT (user_id) DO UPDATE SET
-            status = 'Pending',
+            status = 'Approved',
             screening_answers = EXCLUDED.screening_answers,
             document_type = EXCLUDED.document_type,
             document_file_name = EXCLUDED.document_file_name,
@@ -410,7 +410,7 @@ export class UserService {
             document_file_data = EXCLUDED.document_file_data,
             rejection_reason = NULL,
             reviewed_by = NULL,
-            reviewed_at = NULL,
+            reviewed_at = CURRENT_TIMESTAMP,
             updated_at = CURRENT_TIMESTAMP`,
           [
             verifId,
@@ -423,24 +423,24 @@ export class UserService {
             fileData,
           ],
         );
-
-        await client.query(
-          `UPDATE users SET verification_status = 'Pending', rejection_reason = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
-          [userId],
-        );
-
-        await client.query(
-          `INSERT INTO user_verification_logs (user_id, action, previous_status, new_status, notes)
-           VALUES ($1, 'SUBMITTED', NULL, 'Pending', 'Pengguna melengkapi berkas dan skrining persyaratan pil KB.')`,
-          [userId],
-        );
       }
+
+      await client.query(
+        `UPDATE users SET verification_status = 'Approved', rejection_reason = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = $1`,
+        [userId],
+      );
+
+      await client.query(
+        `INSERT INTO user_verification_logs (user_id, action, previous_status, new_status, notes)
+         VALUES ($1, 'AUTO_APPROVED', NULL, 'Approved', 'Akun langsung aktif setelah melengkapi profil awal tanpa verifikasi admin.')`,
+        [userId],
+      );
     });
 
     return {
       success: true,
-      verificationStatus: 'Pending',
-      message: 'Setup profil awal dan dokumen persyaratan berhasil dikirim untuk verifikasi admin.',
+      verificationStatus: 'Approved',
+      message: 'Setup profil awal selesai! Akun Anda langsung aktif.',
     };
   }
 

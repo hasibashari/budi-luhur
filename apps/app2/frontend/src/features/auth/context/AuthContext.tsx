@@ -178,20 +178,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [saveSession],
   );
 
-  const register = useCallback(async (data: RegisterCredentials) => {
-    setState(prev => ({ ...prev, isLoading: true }));
-    try {
-      const res = await apiClient.post('/auth/register', data);
-      setState(prev => ({ ...prev, isLoading: false }));
-      return { success: true, message: res.data.message };
-    } catch (err: any) {
-      setState(prev => ({ ...prev, isLoading: false }));
-      return {
-        success: false,
-        error: extractErrorMessage(err, 'Terjadi kesalahan sistem saat registrasi.'),
-      };
-    }
-  }, []);
+  const register = useCallback(
+    async (data: RegisterCredentials) => {
+      setState(prev => ({ ...prev, isLoading: true }));
+      try {
+        const res = await apiClient.post('/auth/register', data);
+        const { token, user, redirectTo, isProfileComplete, message } = res.data;
+        if (token && user) {
+          saveSession(token, user);
+          return {
+            success: true,
+            user,
+            redirectTo,
+            isProfileComplete,
+            message,
+          };
+        }
+        setState(prev => ({ ...prev, isLoading: false }));
+        return { success: true, message };
+      } catch (err: any) {
+        setState(prev => ({ ...prev, isLoading: false }));
+        return {
+          success: false,
+          error: extractErrorMessage(err, 'Terjadi kesalahan sistem saat registrasi.'),
+        };
+      }
+    },
+    [saveSession],
+  );
 
   const verifyResetEmail = useCallback(async (email: string) => {
     setState(prev => ({ ...prev, isLoading: true }));

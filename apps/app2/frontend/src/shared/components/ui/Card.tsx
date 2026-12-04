@@ -26,11 +26,11 @@ export function Card({
   }
 
   const variantStyles = {
-    default: 'bg-white border border-[#E2E8F0] shadow-xs shadow-slate-900/5',
-    hero: 'bg-gradient-to-br from-[#F0FDFA] via-[#FFFFFF] to-[#CCFBF1]/30 border border-[#CCFBF1] shadow-xs shadow-teal-900/5',
-    blush: 'bg-[#F8FAFC] border border-[#E2E8F0]',
-    soft: 'bg-[#F8FAFC] border border-[#E2E8F0]',
-    flat: 'bg-white border border-[#F1F5F9]',
+    default: 'bg-white border border-[#E6E1D8]',
+    hero: 'bg-gradient-to-br from-[#F2F8F7] via-[#FFFFFF] to-[#E6F2F0]/40 border border-[#D3EAE6]',
+    blush: 'bg-[#FAF8F5] border border-[#E6E1D8]',
+    soft: 'bg-[#FAF8F5] border border-[#E6E1D8]',
+    flat: 'bg-white border border-[#EFECE6]',
   }
 
   return (

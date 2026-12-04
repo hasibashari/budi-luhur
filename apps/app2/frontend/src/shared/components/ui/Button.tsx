@@ -40,14 +40,14 @@ export function Button({
 
   const variantStyles = {
     primary:
-      'bg-[#0D9488] text-white hover:bg-[#0F766E] shadow-xs shadow-teal-700/20 hover:shadow-sm hover:shadow-teal-700/25',
-    secondary: 'bg-[#F97316] text-white hover:bg-[#EA580C] shadow-xs shadow-orange-500/20',
+      'bg-[#115E59] text-white hover:bg-[#0F4C47]',
+    secondary: 'bg-[#C26D53] text-white hover:bg-[#A85840]',
     outline:
-      'bg-transparent border border-[#E2E8F0] text-[#0D9488] hover:bg-[#F0FDFA] hover:border-[#0D9488]',
-    soft: 'bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1] hover:bg-[#CCFBF1]',
-    ghost: 'bg-transparent text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0D9488]',
-    success: 'bg-[#0D9488] text-white hover:bg-[#0F766E] shadow-xs shadow-teal-500/20',
-    danger: 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-xs shadow-red-500/20',
+      'bg-transparent border border-[#E6E1D8] text-[#115E59] hover:bg-[#F2F8F7] hover:border-[#115E59]',
+    soft: 'bg-[#E6F2F0] text-[#115E59] border border-[#D3EAE6] hover:bg-[#D3EAE6]',
+    ghost: 'bg-transparent text-[#42524E] hover:bg-[#F3EFEA] hover:text-[#115E59]',
+    success: 'bg-[#115E59] text-white hover:bg-[#0F4C47]',
+    danger: 'bg-[#C2410C] text-white hover:bg-[#9A3412]',
   };
 
   return (

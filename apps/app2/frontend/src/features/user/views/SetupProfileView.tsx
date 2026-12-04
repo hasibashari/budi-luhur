@@ -122,16 +122,7 @@ export function SetupProfileView() {
       return;
     }
 
-    // Validasi Step 2: Dokumen Bukti
-    if (!uploadedDocument || !uploadedDocument.fileData) {
-      setDocumentError(
-        'Silakan unggah salah satu dokumen bukti status pernikahan (KK, KTP, atau Buku Nikah).',
-      );
-      setErrorMessage('Dokumen bukti status pernikahan wajib diunggah.');
-      setCurrentStep(2);
-      return;
-    }
-
+    // Dokumen bukti bersifat opsional karena akun langsung aktif tanpa verifikasi admin
     setIsSaving(true);
     setErrorMessage(null);
     setDocumentError(null);
@@ -144,7 +135,7 @@ export function SetupProfileView() {
         height: height ? Number(height) : undefined,
         weight: weight ? Number(weight) : undefined,
         screening: screeningAnswers,
-        document: uploadedDocument,
+        document: uploadedDocument || undefined,
       });
 
       if (res.success) {
@@ -152,9 +143,9 @@ export function SetupProfileView() {
           schoolOrOrg: schoolOrOrg.trim(),
           pillType,
           isProfileComplete: true,
-          verificationStatus: 'Pending',
+          verificationStatus: 'Approved',
         });
-        navigate('/user/verification-status');
+        navigate('/user/dashboard', { replace: true });
       } else {
         setErrorMessage(res.error || 'Gagal menyimpan data setup profil.');
       }
@@ -166,20 +157,16 @@ export function SetupProfileView() {
   };
 
   return (
-    <div className='flex-1 min-h-[100dvh] w-full bg-gradient-to-b from-[#F8FAFC] via-[#F0FDFA]/40 to-[#F8FAFC] flex flex-col justify-start sm:justify-center items-center p-3 sm:p-6 md:p-8 pb-6 sm:pb-8 box-border relative overflow-x-hidden'>
-      {/* Ambient decorative bubbles */}
-      <div className='hidden md:block absolute top-12 left-12 w-64 h-64 bg-[#0D9488]/10 rounded-full blur-3xl pointer-events-none' />
-      <div className='hidden md:block absolute bottom-12 right-12 w-80 h-80 bg-[#F97316]/10 rounded-full blur-3xl pointer-events-none' />
-
-      <div className='w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xl shadow-[#0D9488]/5 p-4 sm:p-8 relative z-10 flex flex-col gap-5 my-auto'>
+    <div className='flex-1 min-h-[100dvh] w-full bg-[#FAF8F5] flex flex-col justify-start sm:justify-center items-center p-3 sm:p-6 md:p-8 pb-6 sm:pb-8 box-border relative overflow-x-hidden'>
+      <div className='w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl border border-[#E6E1D8] shadow-xs p-5 sm:p-8 relative z-10 flex flex-col gap-5 my-auto'>
         {/* Header Pilluna Brand & Step Status */}
         <div>
           <div className='flex items-center justify-between mb-3'>
-            <span className='font-black text-lg sm:text-xl tracking-tight text-[#0F172A]'>
+            <span className='font-display text-lg sm:text-xl font-semibold tracking-tight text-[#182220]'>
               Pilluna
             </span>
             <div className='flex items-center gap-1.5'>
-              <span className='text-[10px] sm:text-xs font-bold text-[#0D9488] bg-[#F0FDFA] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#CCFBF1]'>
+              <span className='text-[11px] sm:text-xs font-semibold text-[#115E59] bg-[#E6F2F0] px-3 py-1 rounded-full border border-[#D3EAE6]'>
                 Langkah {currentStep} dari 2
               </span>
             </div>
@@ -187,31 +174,31 @@ export function SetupProfileView() {
 
           {/* Stepper Progress Bar & Tabs */}
           <div className='mt-2 mb-4'>
-            <div className='grid grid-cols-2 gap-2 text-xs font-bold mb-2'>
+            <div className='grid grid-cols-2 gap-2 text-xs font-semibold mb-2.5'>
               {/* Tab Step 1 */}
               <button
                 type='button'
                 onClick={() => setCurrentStep(1)}
-                className={`flex items-center gap-2 p-2 sm:p-2.5 rounded-xl transition-all text-left cursor-pointer min-w-0 ${
+                className={`flex items-center gap-2 p-2.5 rounded-xl transition-colors text-left cursor-pointer min-w-0 ${
                   currentStep === 1
-                    ? 'bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1] ring-2 ring-[#0D9488]/15'
-                    : 'bg-slate-50 text-slate-500 hover:bg-slate-100 border border-slate-200'
+                    ? 'bg-[#E6F2F0] text-[#115E59] border border-[#D3EAE6]'
+                    : 'bg-[#FAF8F5] text-[#72827E] hover:bg-[#F3EFEA] border border-[#E6E1D8]'
                 }`}
               >
                 <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
                     currentStep === 1
-                      ? 'bg-[#0D9488] text-white shadow-2xs'
-                      : 'bg-teal-600 text-white'
+                      ? 'bg-[#115E59] text-white'
+                      : 'bg-[#115E59] text-white'
                   }`}
                 >
                   {currentStep === 2 ? <Check size={13} strokeWidth={3} /> : '1'}
                 </div>
                 <div className='min-w-0 flex-1'>
-                  <span className='block text-[11px] sm:text-xs leading-tight font-extrabold truncate'>
-                    1. Profil & Pil KB
+                  <span className='block text-[11px] sm:text-xs leading-tight font-bold truncate'>
+                    Profil & Pil KB
                   </span>
-                  <span className='text-[9px] sm:text-[10px] text-slate-400 font-medium hidden sm:block'>
+                  <span className='text-[10px] text-[#72827E] font-normal hidden sm:block'>
                     Jenis Pil & Domisili
                   </span>
                 </div>
@@ -225,52 +212,52 @@ export function SetupProfileView() {
                     setErrorMessage(null);
                     setCurrentStep(2);
                   } else {
-                    setErrorMessage('Silakan isi domisili/faskes sebelum ke langkah persyaratan.');
+                    setErrorMessage('Silakan isi domisili/faskes sebelum ke langkah skrining.');
                   }
                 }}
-                className={`flex items-center gap-2 p-2 sm:p-2.5 rounded-xl transition-all text-left cursor-pointer min-w-0 ${
+                className={`flex items-center gap-2 p-2.5 rounded-xl transition-colors text-left cursor-pointer min-w-0 ${
                   currentStep === 2
-                    ? 'bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1] ring-2 ring-[#0D9488]/15'
-                    : 'bg-slate-50 text-slate-500 hover:bg-slate-100 border border-slate-200'
+                    ? 'bg-[#E6F2F0] text-[#115E59] border border-[#D3EAE6]'
+                    : 'bg-[#FAF8F5] text-[#72827E] hover:bg-[#F3EFEA] border border-[#E6E1D8]'
                 }`}
               >
                 <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
                     currentStep === 2
-                      ? 'bg-[#0D9488] text-white shadow-2xs'
-                      : 'bg-slate-200 text-slate-600'
+                      ? 'bg-[#115E59] text-white'
+                      : 'bg-[#E6E1D8] text-[#42524E]'
                   }`}
                 >
                   2
                 </div>
                 <div className='min-w-0 flex-1'>
-                  <span className='block text-[11px] sm:text-xs leading-tight font-extrabold truncate'>
-                    2. Skrining & Dokumen
+                  <span className='block text-[11px] sm:text-xs leading-tight font-bold truncate'>
+                    Skrining Kesehatan
                   </span>
-                  <span className='text-[9px] sm:text-[10px] text-slate-400 font-medium hidden sm:block'>
-                    8 Pertanyaan & Bukti
+                  <span className='text-[10px] text-[#72827E] font-normal hidden sm:block'>
+                    8 Pertanyaan Singkat
                   </span>
                 </div>
               </button>
             </div>
 
             {/* Stepper Progress Line */}
-            <div className='w-full h-1.5 bg-slate-100 rounded-full overflow-hidden flex'>
+            <div className='w-full h-1.5 bg-[#F3EFEA] rounded-full overflow-hidden flex'>
               <div
-                className='h-full bg-[#0D9488] transition-all duration-300'
+                className='h-full bg-[#115E59] transition-all duration-300'
                 style={{ width: currentStep === 1 ? '50%' : '100%' }}
               />
             </div>
           </div>
 
           <div>
-            <h1 className='text-base sm:text-xl md:text-2xl font-black text-[#0F172A] tracking-tight'>
-              {currentStep === 1 ? 'Lengkapi Data Profil' : 'Persyaratan & Verifikasi Akseptor'}
+            <h1 className='font-display text-xl sm:text-2xl font-semibold text-[#182220] tracking-tight'>
+              {currentStep === 1 ? 'Lengkapi Profil Awal' : 'Skrining Kesehatan Singkat'}
             </h1>
-            <p className='text-xs sm:text-sm text-[#334155] mt-1 leading-relaxed'>
+            <p className='text-xs sm:text-sm text-[#42524E] mt-1 leading-relaxed'>
               {currentStep === 1
-                ? `Halo, ${authUser?.name || 'Akseptor Setia'}! Pilih jenis pil KB yang akan Anda konsumsi dan faskes rujukan Anda.`
-                : 'Jawab 8 pertanyaan skrining kontraindikasi medis dan unggah salah satu bukti dokumen status pernikahan.'}
+                ? `Halo, ${authUser?.name || 'Akseptor Setia'}. Pilih jenis pil KB yang Anda gunakan dan faskes atau domisili Anda.`
+                : 'Jawab 8 pertanyaan skrining medis agar panduan dosis dan pengingat lebih tepat. Anda langsung masuk ke beranda setelahnya.'}
             </p>
           </div>
         </div>
@@ -390,7 +377,7 @@ export function SetupProfileView() {
                   type='submit'
                   variant='primary'
                   size='md'
-                  shape='pill'
+                  shape='rounded'
                   disabled={isSaving}
                   icon={
                     isSaving ? (
@@ -399,9 +386,9 @@ export function SetupProfileView() {
                       <ShieldCheck size={16} />
                     )
                   }
-                  className='w-full sm:w-auto px-5 sm:px-8 py-3 font-bold shadow-xs shadow-[#0D9488]/20 text-xs sm:text-sm flex items-center justify-center gap-2 min-h-[44px]'
+                  className='w-full sm:w-auto px-6 py-3 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 min-h-[44px]'
                 >
-                  {isSaving ? 'Mengirim Persyaratan...' : 'Simpan & Kirim Persyaratan'}
+                  {isSaving ? 'Menyimpan...' : 'Simpan & Masuk ke Beranda'}
                 </Button>
               </div>
             </div>

@@ -236,27 +236,26 @@ export default function DashboardView() {
       </section>
 
       {/* Desktop Welcome Banner (Visible on md+) */}
-      <div className='hidden md:flex items-center justify-between pb-2 border-b border-slate-200'>
+      <div className='hidden md:flex items-end justify-between pb-4 border-b border-[#E6E1D8]'>
         <div>
-          <h1 className='text-2xl font-extrabold text-slate-900 tracking-tight'>
-            Dashboard Akseptor Pilluna
+          <h1 className='font-display text-2xl lg:text-[28px] font-semibold text-[#182220] tracking-tight'>
+            Selamat datang, {currentUser.name}
           </h1>
-          <p className='text-sm text-slate-600 mt-0.5'>
-            Selamat datang kembali, <strong>{currentUser.name}</strong>. Pantau jadwal dan kepatuhan
-            konsumsi pil KB harianmu.
+          <p className='text-sm text-[#42524E] mt-1'>
+            Pantau jadwal harian dan kepatuhan konsumsi pil KB Anda.
           </p>
         </div>
 
-        <div className='flex items-center gap-3'>
-          <div className='flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs'>
-            <Flame size={18} className='text-orange-500 fill-orange-500' />
-            <span className='text-xs font-bold text-slate-800'>
+        <div className='flex items-center gap-2.5'>
+          <div className='flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-[#E6E1D8]'>
+            <Flame size={16} className='text-[#C26D53] fill-[#C26D53]' />
+            <span className='text-xs font-semibold text-[#182220] tabular-nums'>
               {currentUser.streakCount} {streakUnit} Disiplin
             </span>
           </div>
-          <div className='flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs'>
-            <ShieldCheck size={18} className='text-teal-600' />
-            <span className='text-xs font-bold text-teal-800'>
+          <div className='flex items-center gap-2 bg-[#E6F2F0] px-3.5 py-1.5 rounded-full border border-[#D3EAE6]'>
+            <ShieldCheck size={16} className='text-[#115E59]' />
+            <span className='text-xs font-semibold text-[#115E59]'>
               {currentUser.streakCount >= 7 ? 'Proteksi 99% Terjaga' : 'Adaptasi Awal'}
             </span>
           </div>

@@ -66,34 +66,31 @@ export interface QuickActionProps {
 
 export function QuickAction({ className = '' }: QuickActionProps) {
   return (
-    <div className={`w-full bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs ${className}`}>
-      <div className='flex items-center justify-between mb-2.5'>
-        <h4 className='text-xs sm:text-sm font-bold text-slate-800 tracking-tight'>
+    <div className={`w-full bg-white p-4 rounded-2xl border border-[#E6E1D8] ${className}`}>
+      <div className='flex items-center justify-between mb-3'>
+        <h4 className='font-display text-sm font-semibold text-[#182220] tracking-tight'>
           Menu Cepat
         </h4>
-        <span className='text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100'>
-          Akses Cepat
-        </span>
       </div>
 
-      <div className='grid grid-cols-5 gap-1 sm:gap-2'>
+      <div className='grid grid-cols-5 gap-1.5 sm:gap-2'>
         {QUICK_ACTIONS.map(action => {
           const Icon = action.icon;
           return (
             <Link
               key={action.id}
               to={action.href}
-              className='flex flex-col items-center group text-center p-1 sm:p-1.5 rounded-xl hover:bg-slate-50 transition-colors'
+              className='flex flex-col items-center group text-center p-1.5 rounded-xl hover:bg-[#FAF8F5] transition-colors'
             >
               <div
-                className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-200 group-hover:scale-105 group-hover:shadow-xs group-active:scale-95 ${action.iconBg}`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${action.iconBg}`}
               >
                 <Icon size={18} strokeWidth={1.75} />
               </div>
-              <span className='text-[10px] sm:text-[11px] font-bold text-slate-700 group-hover:text-teal-700 mt-1 sm:mt-1.5 transition-colors leading-tight truncate w-full'>
+              <span className='text-[10px] sm:text-[11px] font-semibold text-[#182220] group-hover:text-[#115E59] mt-1.5 transition-colors leading-tight truncate w-full'>
                 {action.label}
               </span>
-              <span className='hidden sm:block text-[9px] text-slate-400 truncate w-full mt-0.5'>
+              <span className='hidden sm:block text-[9px] text-[#72827E] truncate w-full mt-0.5'>
                 {action.sublabel}
               </span>
             </Link>

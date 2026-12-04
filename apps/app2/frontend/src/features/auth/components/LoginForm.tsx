@@ -62,20 +62,20 @@ export function LoginForm({ hideHeader = false }: LoginFormProps) {
     <div className='w-full'>
       {!hideHeader && (
         <div className='mb-6 text-left'>
-          <h2 className='text-2xl font-extrabold text-[#0F172A] tracking-tight mb-1'>
-            Masuk ke Pilluna
-          </h2>
-          <p className='text-xs sm:text-sm text-[#334155]'>
-            Masukkan kredensial akun Akseptor atau Administrator Anda.
+          <h1 className='font-display text-2xl sm:text-[28px] font-semibold text-[#182220] tracking-tight mb-1.5'>
+            Masuk ke akun Anda
+          </h1>
+          <p className='text-sm text-[#42524E] leading-relaxed'>
+            Lanjutkan pemantauan jadwal pil KB dan catatan harian Anda.
           </p>
         </div>
       )}
 
       {isJustRegistered && !errorMessage && !successRole && (
-        <div className='mb-4 p-3.5 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in'>
-          <CheckCircle2 size={16} className='text-[#0D9488] shrink-0' />
+        <div className='mb-4 p-3.5 rounded-xl bg-[#E6F2F0] border border-[#D3EAE6] text-[#115E59] text-xs sm:text-sm font-medium flex items-center gap-2.5'>
+          <CheckCircle2 size={16} className='text-[#115E59] shrink-0' />
           <span>
-            Akun Anda telah berhasil dibuat! Silakan masuk menggunakan email dan kata sandi Anda.
+            Akun berhasil dibuat. Silakan masuk menggunakan email dan kata sandi Anda.
           </span>
         </div>
       )}
@@ -83,25 +83,25 @@ export function LoginForm({ hideHeader = false }: LoginFormProps) {
       {isJustReset && !errorMessage && !successRole && (
         <div
           role='status'
-          className='mb-4 p-3.5 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in'
+          className='mb-4 p-3.5 rounded-xl bg-[#E6F2F0] border border-[#D3EAE6] text-[#115E59] text-xs sm:text-sm font-medium flex items-center gap-2.5'
         >
-          <CheckCircle2 size={16} className='text-[#0D9488] shrink-0' />
+          <CheckCircle2 size={16} className='text-[#115E59] shrink-0' />
           <span>
-            Kata sandi berhasil diperbarui! Silakan masuk dengan kata sandi baru Anda.
+            Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru Anda.
           </span>
         </div>
       )}
 
       {errorMessage && (
-        <div className='mb-4 p-3.5 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in'>
-          <AlertCircle size={16} className='text-[#DC2626] shrink-0' />
+        <div className='mb-4 p-3.5 rounded-xl bg-[#FAF0EC] border border-[#F3DBD3] text-[#A85840] text-xs sm:text-sm font-medium flex items-center gap-2.5'>
+          <AlertCircle size={16} className='text-[#C26D53] shrink-0' />
           <span>{typeof errorMessage === 'string' ? errorMessage : (errorMessage as any)?.message || JSON.stringify(errorMessage)}</span>
         </div>
       )}
 
       {successRole && (
-        <div className='mb-4 p-3.5 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in'>
-          <CheckCircle2 size={16} className='text-[#0D9488] shrink-0' />
+        <div className='mb-4 p-3.5 rounded-xl bg-[#E6F2F0] border border-[#D3EAE6] text-[#115E59] text-xs sm:text-sm font-medium flex items-center gap-2.5'>
+          <CheckCircle2 size={16} className='text-[#115E59] shrink-0' />
           <span>
             Berhasil masuk sebagai <strong>{successRole}</strong>. Mengalihkan...
           </span>
@@ -110,13 +110,11 @@ export function LoginForm({ hideHeader = false }: LoginFormProps) {
 
       <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
         <div>
-          <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>
-            Email atau Nomor Telepon
+          <label className='text-xs font-semibold text-[#182220] mb-1.5 block'>
+            Alamat Email
           </label>
           <div className='relative flex items-center'>
-            <div className='absolute left-3.5 w-8 h-8 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488]'>
-              <Mail size={15} />
-            </div>
+            <Mail size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
             <input
               type='email'
               placeholder='nama@gmail.com'
@@ -124,68 +122,66 @@ export function LoginForm({ hideHeader = false }: LoginFormProps) {
               onChange={e => setEmail(e.target.value)}
               required
               autoComplete='email'
-              className='w-full bg-white text-sm text-[#0F172A] rounded-full border border-slate-200 pl-13 pr-4 py-3 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+              className='w-full bg-white text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-4 py-3 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
             />
           </div>
         </div>
 
         <div>
-          <label className='text-xs font-bold text-[#0F172A] mb-1.5 block'>Kata Sandi</label>
+          <div className='flex items-center justify-between mb-1.5'>
+            <label className='text-xs font-semibold text-[#182220]'>Kata Sandi</label>
+            <Link
+              to='/auth/forgot-password'
+              className='text-xs text-[#72827E] hover:text-[#115E59] font-medium transition-colors'
+            >
+              Lupa kata sandi?
+            </Link>
+          </div>
           <div className='relative flex items-center'>
-            <div className='absolute left-3.5 w-8 h-8 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488]'>
-              <Lock size={15} />
-            </div>
+            <Lock size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
             <input
               type={showPassword ? 'text' : 'password'}
-              placeholder='••••••••'
+              placeholder='Masukkan kata sandi'
               value={password}
               onChange={e => setPassword(e.target.value)}
               required
               autoComplete='current-password'
-              className='w-full bg-white text-sm text-[#0F172A] rounded-full border border-slate-200 pl-13 pr-11 py-3 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+              className='w-full bg-white text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-11 py-3 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
             />
             <button
               type='button'
               onClick={() => setShowPassword(!showPassword)}
-              className='absolute right-3.5 text-slate-400 hover:text-slate-600 cursor-pointer p-1'
+              className='absolute right-3.5 text-[#72827E] hover:text-[#182220] cursor-pointer p-1'
+              aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
         </div>
 
-        <div className='flex items-center justify-between flex-wrap gap-2 mt-2 pt-1'>
-          <Link
-            to='/auth/forgot-password'
-            className='text-xs text-[#64748B] hover:text-[#0D9488] font-medium transition-colors cursor-pointer'
-          >
-            Lupa kata sandi?
-          </Link>
+        <button
+          type='submit'
+          disabled={loading}
+          className='mt-2 w-full py-3 px-5 bg-[#115E59] hover:bg-[#0F4C47] text-white rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50'
+        >
+          {loading ? (
+            <span>Memproses...</span>
+          ) : (
+            <>
+              <span>Masuk</span>
+              <ArrowRight size={15} />
+            </>
+          )}
+        </button>
 
-          <button
-            type='submit'
-            disabled={loading}
-            className='px-6 py-2.5 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-full text-sm font-bold shadow-xs shadow-[#0D9488]/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50'
-          >
-            {loading ? (
-              <span>Masuk...</span>
-            ) : (
-              <>
-                <span>Masuk</span>
-                <ArrowRight size={15} />
-              </>
-            )}
-          </button>
-        </div>
-
-        <div className='mt-6 pt-4 border-t border-slate-100 text-center'>
-          <p className='text-xs sm:text-sm text-[#64748B]'>
+        <div className='mt-2 text-center'>
+          <p className='text-xs sm:text-sm text-[#42524E]'>
             Belum punya akun?{' '}
             <Link
               to='/auth/register'
-              className='font-bold text-[#0D9488] hover:text-[#0F766E] transition-colors underline decoration-teal-200 underline-offset-4'
+              className='font-semibold text-[#115E59] hover:text-[#0F4C47] underline decoration-[#D3EAE6] underline-offset-4 transition-colors'
             >
-              Daftar Sekarang
+              Daftar sekarang
             </Link>
           </p>
         </div>

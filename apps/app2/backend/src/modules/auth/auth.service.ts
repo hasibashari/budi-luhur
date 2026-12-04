@@ -134,10 +134,10 @@ export class AuthService {
     const passwordHash = await bcrypt.hash(data.password, 10);
 
     await db.transaction(async client => {
-      // 1. Insert into users
+      // 1. Insert into users (langsung Approved tanpa verifikasi admin)
       await client.query(
         `INSERT INTO users (id, name, email, password_hash, role, phone, gender, avatar_url, verification_status)
-         VALUES ($1, $2, $3, $4, 'user', $5, $6, $7, 'Pending')`,
+         VALUES ($1, $2, $3, $4, 'user', $5, $6, $7, 'Approved')`,
         [
           newId,
           cleanName,
@@ -158,9 +158,25 @@ export class AuthService {
       );
     });
 
+    const loginResult = await AuthService.createLoginResult({
+      id: newId,
+      name: cleanName,
+      email: normalizedEmail,
+      password_hash: passwordHash,
+      role: 'user',
+      phone: data.phone?.trim() || null,
+      avatar_url: avatarUrl,
+      gender: 'Perempuan',
+      verification_status: 'Approved',
+      rejection_reason: null,
+      friend_code: friendCode,
+      school_or_org: null,
+      streak_count: 0,
+    });
+
     return {
-      success: true,
-      message: 'Pendaftaran akun berhasil! Silakan masuk dengan akun baru Anda.',
+      ...loginResult,
+      message: 'Pendaftaran berhasil! Akun Anda langsung aktif.',
     };
   }
 

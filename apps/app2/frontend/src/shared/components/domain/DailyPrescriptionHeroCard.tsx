@@ -71,20 +71,20 @@ export function DailyPrescriptionHeroCard({
   return (
     <Card
       padding='lg'
-      className={`relative overflow-hidden border border-[#E2E8F0] shadow-sm bg-white ${className}`}
+      className={`relative overflow-hidden border border-[#E6E1D8] bg-white ${className}`}
     >
       {/* Top Header: Pill Cycle Position & Protection Badge */}
-      <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#E2E8F0] mb-4'>
-        <div className='flex items-center gap-2'>
-          <div className='w-8 h-8 rounded-xl bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0'>
-            <Pill size={16} />
+      <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 border-b border-[#EFECE6] mb-5'>
+        <div className='flex items-center gap-3'>
+          <div className='w-9 h-9 rounded-xl bg-[#E6F2F0] text-[#115E59] flex items-center justify-center shrink-0'>
+            <Pill size={17} className='rotate-45' />
           </div>
           <div>
-            <h4 className='text-xs font-bold text-[#0F172A] leading-tight'>
+            <h4 className='font-display text-sm sm:text-base font-semibold text-[#182220] leading-tight'>
               {isPlacebo ? 'Fase Pil Plasebo (Jeda Haid)' : 'Fase Pil Aktif Hormon'}
             </h4>
-            <span className='text-[11px] text-[#64748B]'>
-              Butir Ke-{pillDayNumber} dari {totalPills} dalam siklus
+            <span className='text-xs text-[#72827E] tabular-nums'>
+              Butir ke-{pillDayNumber} dari {totalPills} dalam siklus
             </span>
           </div>
         </div>
@@ -106,27 +106,27 @@ export function DailyPrescriptionHeroCard({
 
       {/* Main Prescription Details: Target Time & Action Button */}
       {status === 'pending' && (
-        <div className='flex flex-col gap-4 animate-fade-in'>
-          <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]'>
+        <div className='flex flex-col gap-4'>
+          <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8]'>
             <div className='flex items-center gap-3'>
-              <div className='w-10 h-10 rounded-2xl bg-white text-[#F97316] border border-[#FED7AA] flex items-center justify-center shrink-0 shadow-2xs'>
-                <Clock size={20} />
+              <div className='w-10 h-10 rounded-xl bg-white text-[#C26D53] border border-[#F3DBD3] flex items-center justify-center shrink-0'>
+                <Clock size={19} />
               </div>
               <div>
-                <span className='text-[10px] uppercase font-bold text-[#64748B] tracking-wider block leading-none'>
+                <span className='text-[11px] font-medium text-[#72827E] block leading-none'>
                   Jadwal Rutin Hari Ini
                 </span>
-                <span className='text-base sm:text-lg font-black text-[#0F172A] mt-0.5 block leading-tight'>
+                <span className='text-lg font-bold text-[#182220] mt-1 block leading-tight tabular-nums'>
                   {targetTime}
                 </span>
-                <span className='text-[11px] text-[#64748B] mt-0.5 block'>
+                <span className='text-xs text-[#42524E] mt-0.5 block'>
                   Minum 1 pil dengan air mineral setelah makan.
                 </span>
               </div>
             </div>
 
             <div className='text-left sm:text-right shrink-0 self-start sm:self-auto'>
-              <span className='inline-flex items-center gap-1 text-[11px] font-semibold text-[#0D9488] bg-[#F0FDFA] px-2.5 py-1 rounded-full border border-[#CCFBF1]'>
+              <span className='inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#115E59] bg-[#E6F2F0] px-3 py-1 rounded-full border border-[#D3EAE6]'>
                 <ShieldCheck size={12} />
                 Efektivitas 99%
               </span>
@@ -138,21 +138,21 @@ export function DailyPrescriptionHeroCard({
             <Button
               variant='primary'
               size='lg'
-              shape='pill'
+              shape='rounded'
               fullWidth
-              className='h-12 text-sm sm:text-base font-bold shadow-md shadow-[#0D9488]/20 flex items-center justify-center gap-2'
+              className='h-12 text-sm sm:text-base font-semibold flex items-center justify-center gap-2'
               icon={<CheckCircle2 size={18} />}
               onClick={handleSetRecorded}
             >
-              Konfirmasi Sudah Minum Pil
+              Catat Sudah Minum Pil
             </Button>
 
             <button
               type='button'
               onClick={handleSetMissed}
-              className='text-xs font-semibold text-[#64748B] hover:text-[#DC2626] px-3 py-2 transition-colors cursor-pointer text-center sm:self-auto shrink-0 hover:bg-slate-50 rounded-xl'
+              className='text-xs font-medium text-[#72827E] hover:text-[#A85840] px-3 py-2 transition-colors cursor-pointer text-center sm:self-auto shrink-0 hover:bg-[#FAF0EC] rounded-xl'
             >
-              Lupa / Terlewat Hari Ini?
+              Terlewat hari ini?
             </button>
           </div>
         </div>
@@ -160,30 +160,30 @@ export function DailyPrescriptionHeroCard({
 
       {/* State Recorded: Calm Medical Confirmation */}
       {status === 'recorded' && (
-        <div className='p-3.5 sm:p-4 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-in'>
+        <div className='p-4 rounded-2xl bg-[#E6F2F0] border border-[#D3EAE6] flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
           <div className='flex items-center gap-3'>
-            <div className='w-10 h-10 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-xs shadow-teal-700/25'>
-              <ShieldCheck size={22} />
+            <div className='w-10 h-10 rounded-xl bg-[#115E59] text-white flex items-center justify-center shrink-0'>
+              <ShieldCheck size={20} />
             </div>
             <div>
-              <h5 className='text-sm sm:text-base font-bold text-[#0F172A] leading-tight'>
-                Pil Hari Ini Berhasil Diminum
+              <h5 className='text-sm sm:text-base font-semibold text-[#182220] leading-tight'>
+                Pil Hari Ini Tercatat Diminum
               </h5>
-              <p className='text-xs text-[#0D9488] font-medium flex items-center gap-1 mt-0.5'>
+              <p className='text-xs text-[#115E59] font-medium flex items-center gap-1.5 mt-0.5 tabular-nums'>
                 <Clock size={12} />
-                <span>Tercatat tepat waktu pukul {recordedTime || targetTime}</span>
+                <span>Pukul {recordedTime || targetTime}</span>
               </p>
             </div>
           </div>
 
-          <div className='flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#CCFBF1]'>
-            <span className='text-[11px] text-[#64748B] hidden sm:inline'>
+          <div className='flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#D3EAE6]'>
+            <span className='text-[11px] text-[#42524E] hidden sm:inline'>
               Perlindungan aktif terjaga
             </span>
             <button
               type='button'
               onClick={handleReset}
-              className='text-xs font-semibold text-[#64748B] hover:text-[#0D9488] underline cursor-pointer py-1'
+              className='text-xs font-semibold text-[#42524E] hover:text-[#115E59] underline cursor-pointer py-1'
             >
               Ubah Catatan
             </button>
@@ -193,17 +193,17 @@ export function DailyPrescriptionHeroCard({
 
       {/* State Missed: Calm Clinical Guidance */}
       {status === 'missed' && (
-        <div className='p-3.5 sm:p-4 rounded-2xl bg-[#FFF7ED] border border-[#FED7AA] flex flex-col gap-3 animate-fade-in'>
+        <div className='p-4 rounded-2xl bg-[#FAF0EC] border border-[#F3DBD3] flex flex-col gap-3'>
           <div className='flex items-start justify-between gap-3'>
             <div className='flex items-start gap-3'>
-              <div className='w-10 h-10 rounded-2xl bg-[#F97316] text-white flex items-center justify-center shrink-0 shadow-xs shadow-orange-500/20 mt-0.5'>
+              <div className='w-10 h-10 rounded-xl bg-[#C26D53] text-white flex items-center justify-center shrink-0 mt-0.5'>
                 <AlertCircle size={20} />
               </div>
               <div>
-                <h5 className='text-sm sm:text-base font-bold text-[#0F172A] leading-tight'>
+                <h5 className='text-sm sm:text-base font-semibold text-[#182220] leading-tight'>
                   Jadwal Pil Hari Ini Terlewat
                 </h5>
-                <p className='text-xs text-[#C2410C] mt-1 leading-relaxed'>
+                <p className='text-xs text-[#A85840] mt-1 leading-relaxed'>
                   Segera minum 1 pil sekarang begitu teringat, dan minum pil berikutnya pada jam
                   rutin biasa (meskipun harus minum 2 pil dalam satu hari).
                 </p>
@@ -213,19 +213,19 @@ export function DailyPrescriptionHeroCard({
             <button
               type='button'
               onClick={handleReset}
-              className='text-xs font-bold text-[#C2410C] hover:underline cursor-pointer shrink-0 py-1'
+              className='text-xs font-semibold text-[#A85840] hover:underline cursor-pointer shrink-0 py-1'
             >
               Ubah
             </button>
           </div>
 
-          <div className='flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-[#FED7AA]/60 text-[11px] gap-1.5'>
-            <span className='text-[#64748B]'>
+          <div className='flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-[#F3DBD3] text-[11px] gap-1.5'>
+            <span className='text-[#42524E]'>
               Jika terlambat &gt;12 jam: gunakan pengaman cadangan selama 7 hari.
             </span>
             <Link
               to='/user/education'
-              className='text-[#0D9488] font-bold hover:underline inline-flex items-center gap-1 shrink-0 self-start sm:self-auto'
+              className='text-[#115E59] font-semibold hover:underline inline-flex items-center gap-1 shrink-0 self-start sm:self-auto'
             >
               <span>Lihat Panduan Medis</span>
               <ArrowRight size={11} />
@@ -235,14 +235,14 @@ export function DailyPrescriptionHeroCard({
       )}
 
       {/* Footer Helper Link */}
-      <div className='mt-3.5 pt-3 border-t border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[#64748B]'>
-        <span className='inline-flex items-center gap-1 text-[11px]'>
-          <Info size={13} className='text-[#0D9488] shrink-0' />
+      <div className='mt-4 pt-3 border-t border-[#EFECE6] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[#72827E]'>
+        <span className='inline-flex items-center gap-1.5 text-[11px]'>
+          <Info size={13} className='text-[#115E59] shrink-0' />
           <span>Aturan: Minum di jam yang sama setiap hari</span>
         </span>
         <Link
           to='/user/education'
-          className='text-[#0D9488] hover:text-[#0F766E] font-semibold text-[11px] hover:underline self-start sm:self-auto'
+          className='text-[#115E59] hover:text-[#0F4C47] font-semibold text-[11px] hover:underline self-start sm:self-auto'
         >
           Panduan Lupa Minum Pil
         </Link>

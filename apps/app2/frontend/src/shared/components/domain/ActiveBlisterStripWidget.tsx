@@ -55,92 +55,98 @@ export const ActiveBlisterStripWidget: React.FC<ActiveBlisterStripWidgetProps> =
   );
 
   return (
-    <Card padding='md' className='border border-slate-200/80 bg-white shadow-xs'>
-      <div className='mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5'>
+    <Card padding='md' className='border border-[#E6E1D8] bg-white'>
+      <div className='mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5'>
         <div className='flex items-center gap-2.5'>
-          <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 text-teal-600'>
+          <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D3EAE6] bg-[#E6F2F0] text-[#115E59]'>
             <CalendarDays size={18} strokeWidth={1.75} />
           </div>
           <div>
             <div className='flex flex-wrap items-center gap-1.5 sm:gap-2'>
-              <h3 className='text-sm font-bold tracking-tight text-slate-800'>
-                Kalender Minggu Ini
+              <h3 className='font-display text-sm sm:text-base font-semibold tracking-tight text-[#182220]'>
+                Blister Minggu Ini
               </h3>
               <Badge variant='protected' size='sm'>
                 {streakCount} Hari Konsisten
               </Badge>
             </div>
-            <p className='mt-0.5 text-xs text-slate-500'>
-              Pantau tanggal konsumsi pil pada minggu berjalan
+            <p className='mt-0.5 text-xs text-[#72827E]'>
+              Pantau konsumsi pil harian pada minggu berjalan
             </p>
           </div>
         </div>
 
-        <div className='hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 sm:flex'>
-          <Clock size={13} className='text-teal-600' />
-          <span className='font-semibold text-slate-700'>Rutinitas: 20:00 WIB</span>
+        <div className='hidden items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-[#FAF8F5] px-3 py-1.5 text-xs text-[#42524E] sm:flex tabular-nums'>
+          <Clock size={13} className='text-[#115E59]' />
+          <span className='font-semibold text-[#182220]'>20:00 WIB</span>
         </div>
       </div>
 
-      <div className='grid grid-cols-7 gap-1 sm:gap-2'>
+      <div className='grid grid-cols-7 gap-1.5 sm:gap-2.5'>
         {weekDates.map(date => (
           <div
             key={date.dateStr}
-            className={`flex min-h-[56px] sm:min-h-20 flex-col items-center justify-center gap-0.5 sm:gap-1 rounded-xl border p-1 sm:p-1.5 transition-all ${
-              date.isToday ? 'ring-2 ring-orange-400 ring-offset-1' : ''
+            className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border py-2.5 px-1 transition-colors ${
+              date.isToday ? 'ring-2 ring-[#C26D53] ring-offset-1' : ''
             } ${
               date.isRecorded
-                ? 'border-teal-600 bg-teal-600 text-white shadow-xs shadow-teal-600/25'
+                ? 'border-[#115E59] bg-[#115E59] text-white'
                 : date.isMissed
-                  ? 'border-rose-300 bg-rose-100 text-rose-700'
+                  ? 'border-[#F3DBD3] bg-[#FAF0EC] text-[#A85840]'
                   : date.isFuture
-                    ? 'border-slate-200 bg-slate-50 text-slate-400'
-                    : 'border-slate-200 bg-white text-slate-700'
+                    ? 'border-[#EFECE6] bg-[#FAF8F5] text-[#A9A295]'
+                    : 'border-[#E6E1D8] bg-white text-[#42524E]'
             }`}
           >
             <span
-              className={`text-[9px] sm:text-[10px] font-bold uppercase ${
+              className={`text-[10px] font-semibold ${
                 date.isToday
                   ? date.isRecorded
-                    ? 'text-teal-100'
-                    : 'text-orange-600'
+                    ? 'text-[#D3EAE6]'
+                    : 'text-[#C26D53]'
                   : date.isRecorded
-                    ? 'text-teal-100'
-                    : 'text-slate-400'
+                    ? 'text-[#D3EAE6]'
+                    : 'text-[#72827E]'
               }`}
             >
               {date.dayName}
             </span>
-            <span className='text-xs sm:text-base font-extrabold'>{date.dayNumber}</span>
-            <span className='flex h-3.5 items-center justify-center'>
-              {date.isRecorded && <Check size={13} strokeWidth={3} />}
-              {date.isToday && !date.isRecorded && !date.isMissed && (
-                <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-orange-500' />
-              )}
-            </span>
+            <div
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold tabular-nums ${
+                date.isRecorded
+                  ? 'bg-white/20 text-white'
+                  : date.isMissed
+                    ? 'bg-[#F3DBD3] text-[#A85840]'
+                    : date.isToday
+                      ? 'bg-[#FAF0EC] text-[#C26D53]'
+                      : 'bg-[#FAF8F5] text-[#42524E]'
+              }`}
+            >
+              {date.isRecorded ? <Check size={14} strokeWidth={2.75} /> : date.dayNumber}
+            </div>
           </div>
         ))}
       </div>
 
-      <div className='mt-3 flex flex-col justify-between gap-2 border-t border-slate-100 pt-2.5 text-[10px] sm:text-[11px] sm:flex-row sm:items-center'>
-        <div className='flex flex-wrap items-center gap-2.5 text-slate-500'>
+      <div className='mt-3.5 flex flex-col justify-between gap-2 border-t border-[#EFECE6] pt-3 text-[11px] sm:flex-row sm:items-center'>
+        <div className='flex flex-wrap items-center gap-3 text-[#72827E]'>
           <span className='flex items-center gap-1.5'>
-            <span className='h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-teal-600' />
+            <span className='h-2 w-2 rounded-full bg-[#115E59]' />
             Selesai
           </span>
           <span className='flex items-center gap-1.5'>
-            <span className='h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-rose-300' />
+            <span className='h-2 w-2 rounded-full bg-[#F3DBD3] border border-[#C26D53]' />
             Terlewat
           </span>
           <span className='flex items-center gap-1.5'>
-            <span className='h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-orange-300' />
+            <span className='h-2 w-2 rounded-full bg-[#C26D53]' />
             Hari ini
           </span>
         </div>
 
-        <div className='flex items-center gap-1.5 rounded-md bg-teal-50/70 px-2 sm:px-2.5 py-1 font-medium text-teal-700'>
-          <Info size={12} className='shrink-0' />
-          <span>Tanggal akan berubah warna setelah selesai</span>
+        <div className='flex items-center gap-1.5 text-[#42524E]'>
+          <Info size={12} className='shrink-0 text-[#115E59]' />
+          <span>Lingkaran hijau menandakan dosis hari itu sudah dicatat</span>
         </div>
       </div>
     </Card>

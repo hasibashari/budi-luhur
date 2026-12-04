@@ -101,25 +101,21 @@ export function OnboardingView({ initialShowSplash = true }: OnboardingViewProps
   }
 
   return (
-    <div className='h-[100dvh] max-h-[100dvh] bg-gradient-to-b from-[#F8FAFC] via-[#F0FDFA]/50 to-[#F8FAFC] flex items-center justify-center p-0 sm:p-4 md:p-6 select-none overflow-hidden box-border'>
+    <div className='h-[100dvh] max-h-[100dvh] bg-[#FAF8F5] flex items-center justify-center p-0 sm:p-4 md:p-6 select-none overflow-hidden box-border'>
       {/* Account Deletion Confirmation Toast */}
       {deletedBanner && (
-        <div className='fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F172A] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 animate-fade-in border border-[#334155] max-w-[90vw]'>
-          <Check size={14} className='text-[#0D9488] shrink-0' />
+        <div className='fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#182220] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-[#42524E] max-w-[90vw]'>
+          <Check size={14} className='text-[#D3EAE6] shrink-0' />
           <span>Akun dan data Anda telah berhasil dihapus secara permanen.</span>
         </div>
       )}
-
-      {/* Decorative desktop ambient bubbles */}
-      <div className='hidden md:block absolute top-12 left-12 w-64 h-64 bg-[#0D9488]/10 rounded-full blur-3xl pointer-events-none' />
-      <div className='hidden md:block absolute bottom-12 right-12 w-80 h-80 bg-[#F97316]/10 rounded-full blur-3xl pointer-events-none' />
 
       {/* Main Container: 100dvh for mobile/PWA, Elevated Card for tablet/desktop */}
       <div
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className='w-full h-[100dvh] max-h-[100dvh] sm:h-auto sm:min-h-[580px] sm:max-h-[680px] max-w-full sm:max-w-md md:max-w-lg bg-white/95 sm:bg-white backdrop-blur-md sm:rounded-3xl sm:border sm:border-border sm:shadow-2xl sm:shadow-teal-900/10 flex flex-col justify-between p-5 sm:p-7 transition-all duration-300 relative z-10 box-border overflow-hidden animate-fade-in'
+        className='w-full h-[100dvh] max-h-[100dvh] sm:h-auto sm:min-h-[580px] sm:max-h-[680px] max-w-full sm:max-w-md md:max-w-lg bg-white sm:rounded-3xl sm:border sm:border-[#E6E1D8] sm:shadow-sm flex flex-col justify-between p-5 sm:p-8 transition-all duration-300 relative z-10 box-border overflow-hidden'
       >
         {/* Top Header: Navigation Back, App Name/Logo at top, and Skip Button */}
         <div className='shrink-0 w-full flex items-center justify-between pt-safe pb-2'>
@@ -141,10 +137,10 @@ export function OnboardingView({ initialShowSplash = true }: OnboardingViewProps
 
           {/* App Name at top center */}
           <div className='flex items-center gap-2'>
-            <div className='w-7 h-7 rounded-xl bg-gradient-to-tr from-[#0D9488] to-[#14B8A6] text-white flex items-center justify-center shadow-xs'>
+            <div className='w-7 h-7 rounded-lg bg-[#115E59] text-white flex items-center justify-center'>
               <Pill size={14} className='rotate-45' />
             </div>
-            <span className='font-black text-lg sm:text-xl tracking-tight text-ink'>
+            <span className='font-display font-semibold text-lg sm:text-xl tracking-tight text-[#182220]'>
               Pilluna
             </span>
           </div>
@@ -197,7 +193,7 @@ export function OnboardingView({ initialShowSplash = true }: OnboardingViewProps
           </div>
 
           {/* Punchy Title */}
-          <h2 className='text-xl sm:text-2xl md:text-[26px] font-black text-ink tracking-tight mb-1.5 leading-snug'>
+          <h2 className='font-display text-xl sm:text-2xl md:text-[26px] font-semibold text-[#182220] tracking-tight mb-2 leading-snug'>
             {slide.title}
           </h2>
 

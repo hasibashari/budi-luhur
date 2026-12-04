@@ -57,7 +57,14 @@ export interface AuthContextValue extends AuthState {
   }>;
   register: (
     data: RegisterCredentials,
-  ) => Promise<{ success: boolean; error?: string; message?: string }>;
+  ) => Promise<{
+    success: boolean;
+    user?: AuthUser;
+    redirectTo?: string;
+    isProfileComplete?: boolean;
+    error?: string;
+    message?: string;
+  }>;
   verifyResetEmail: (email: string) => Promise<{
     success: boolean;
     resetToken?: string;
