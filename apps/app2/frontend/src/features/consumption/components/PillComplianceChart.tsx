@@ -322,7 +322,7 @@ export function PillComplianceChart({
                       >
                         {/* Today Pin Indicator */}
                         {item.isToday && (
-                          <span className='absolute -top-5 text-[8px] font-extrabold px-1 rounded bg-orange-500 text-white shadow-2xs whitespace-nowrap animate-bounce z-20'>
+                          <span className='absolute -top-5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#C26D53] text-white whitespace-nowrap z-20'>
                             Hari Ini
                           </span>
                         )}

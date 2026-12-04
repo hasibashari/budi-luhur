@@ -49,18 +49,19 @@ export function ToastFeedback({
   const style = severityStyles[severity] || severityStyles.success;
 
   return (
-    <div className='fixed bottom-5 right-5 z-50 max-w-sm w-full animate-fade-in pointer-events-auto'>
+    <div className='fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-[60] max-w-sm md:w-full mx-auto md:mx-0 animate-fade-in pointer-events-auto'>
       <div
-        className={`flex items-start gap-3 p-3.5 rounded-2xl border shadow-xl backdrop-blur-sm ${style.bg}`}
+        className={`flex items-start gap-3 p-3.5 rounded-2xl border shadow-lg backdrop-blur-sm ${style.bg}`}
       >
         <div className='mt-0.5'>{style.icon}</div>
         <p className='text-xs sm:text-sm font-semibold flex-1 leading-snug pt-0.5'>{message}</p>
         <button
           type='button'
           onClick={onClose}
-          className='p-1 rounded-lg hover:bg-black/5 text-current/70 hover:text-current transition-colors cursor-pointer shrink-0'
+          aria-label='Tutup notifikasi'
+          className='p-2 -m-1 rounded-lg hover:bg-black/5 text-current/70 hover:text-current transition-colors cursor-pointer shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center'
         >
-          <X size={15} />
+          <X size={16} />
         </button>
       </div>
     </div>

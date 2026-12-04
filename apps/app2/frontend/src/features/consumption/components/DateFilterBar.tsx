@@ -5,7 +5,6 @@ import { ActivityDateInfo } from '../api/consumptionRepository';
 import { formatShortDate } from '../utils/dateHelpers';
 
 export type DateFilterPreset = 'ALL' | '30_DAYS' | 'CUSTOM';
-export type StatusFilterOption = 'ALL' | 'ON_TIME' | 'MISSED';
 
 export interface DateFilterBarProps {
   selectedDate: string;

@@ -1,5 +1,5 @@
 import apiClient, { extractErrorMessage } from '@/src/shared/api/client';
-import { DailyHealthLog } from '../types';
+import { DailyHealthLog } from '../types/notes.types';
 
 export async function getHealthLogsAction(): Promise<DailyHealthLog[]> {
   const response = await apiClient.get<DailyHealthLog[]>('/notes');

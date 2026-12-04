@@ -3,15 +3,10 @@ import { Link } from 'react-router-dom';
 import { Flame, CalendarClock, Clock, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/src/features/auth/context/AuthContext';
 import { useMonitoringData } from '../hooks/useMonitoringData';
-import {
-  DateFilterBar,
-  DateFilterPreset,
-  StatusFilterOption,
-  ActiveDateActionCard,
-  ConsumptionLogList,
-  MonthlyEvaluationView,
-  FullBlisterPackCalendar,
-} from '../components';
+import { DateFilterBar, DateFilterPreset } from '../components/DateFilterBar';
+import { ConsumptionLogList } from '../components/ConsumptionLogList';
+import { MonthlyEvaluationView } from '../components/MonthlyEvaluationView';
+import { FullBlisterPackCalendar } from '../components/FullBlisterPackCalendar';
 import { getTodayDateString, formatShortDate } from '../utils/dateHelpers';
 
 export default function HistoryView() {
@@ -22,7 +17,6 @@ export default function HistoryView() {
   const todayStr = useMemo(() => getTodayDateString(), []);
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
   const [dateFilterPreset, setDateFilterPreset] = useState<DateFilterPreset>('ALL');
-  const [statusFilter, setStatusFilter] = useState<StatusFilterOption>('ALL');
 
   const handleSelectDate = (date: string) => {
     setSelectedDate(date);
@@ -30,7 +24,7 @@ export default function HistoryView() {
   };
 
   // Unified PostgreSQL data fetching & realtime mutations hook
-  const { dashboardData, activityMap, allLogs, stats, loading, isUpdatingDate, updateDateStatus } =
+  const { dashboardData, activityMap, allLogs, stats, loading } =
     useMonitoringData(userId);
 
   const hasActiveSchedule = Boolean(
@@ -38,15 +32,6 @@ export default function HistoryView() {
   );
   const activeScheduleId = dashboardData?.activeSchedule?.id;
   const scheduleStartDate = dashboardData?.activeSchedule?.startDate;
-
-  // Selected date details and status
-  const selectedDateActivity = activityMap[selectedDate];
-  const isSelectedDateToday = selectedDate === todayStr;
-  const effectiveSelectedStatus = selectedDateActivity
-    ? selectedDateActivity.status
-    : isSelectedDateToday
-      ? dashboardData?.todayStatus || 'pending'
-      : 'pending';
 
   // Filtered log items based on selected preset and status filter
   const filteredLogs = useMemo(() => {
@@ -59,15 +44,9 @@ export default function HistoryView() {
         if ((nowMs - logMs) / (1000 * 60 * 60 * 24) > 30) return false;
       }
 
-      // 2. Status filter
-      if (statusFilter === 'ON_TIME' && log.status !== 'ON_TIME' && log.status !== 'LATE')
-        return false;
-      if (statusFilter === 'MISSED' && log.status !== 'MISSED' && log.status !== 'SKIPPED')
-        return false;
-
       return true;
     });
-  }, [allLogs, dateFilterPreset, selectedDate, todayStr, statusFilter]);
+  }, [allLogs, dateFilterPreset, selectedDate, todayStr]);
 
   // Label for log list header
   const filterLabel = useMemo(() => {
@@ -154,20 +133,6 @@ export default function HistoryView() {
       />
 
       <div className='flex flex-col gap-5 animate-fade-in'>
-        {/* ACTIVE DATE QUICK ACTION CARD (Focused on Selected Date) */}
-        {hasActiveSchedule && (
-          <ActiveDateActionCard
-            selectedDate={selectedDate}
-            isToday={isSelectedDateToday}
-            activity={selectedDateActivity}
-            effectiveStatus={effectiveSelectedStatus}
-            fallbackTabletName={dashboardData?.activeSchedule?.tabletName}
-            fallbackTime={dashboardData?.activeSchedule?.time}
-            isUpdating={isUpdatingDate}
-            onUpdateStatus={updateDateStatus}
-          />
-        )}
-
         <MonthlyEvaluationView
           stats={stats}
           streakCount={streakCount}
@@ -194,12 +159,10 @@ export default function HistoryView() {
           todayStatus={dashboardData?.todayStatus}
         />
 
-        {/* UNIFIED CONSUMPTION LOG LIST WITH STATUS FILTER DROPDOWN */}
+        {/* UNIFIED CONSUMPTION LOG LIST */}
         <ConsumptionLogList
           logs={filteredLogs}
           filterLabel={filterLabel}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
         />
       </div>
     </div>

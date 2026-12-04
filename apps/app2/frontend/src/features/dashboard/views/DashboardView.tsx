@@ -19,7 +19,8 @@ import {
   dismissNudgeAction,
 } from '@/src/features/schedule/api/scheduleRepository';
 import { AdminNudge } from '@/src/features/schedule/types';
-import { MobileHealthStatsBar, AdminNudgeBanner } from '../components';
+import { MobileHealthStatsBar } from '../components/MobileHealthStatsBar';
+import { AdminNudgeBanner } from '../components/AdminNudgeBanner';
 
 type DashboardConsumptionStatus = 'recorded' | 'missed' | 'pending';
 

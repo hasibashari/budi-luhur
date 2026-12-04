@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  KeyRound,
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -174,22 +173,14 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
   return (
     <div className='w-full'>
       {!hideHeader && (
-        <div className='mb-4 sm:mb-5 text-left'>
-          <div className='inline-flex items-center gap-1.5 mb-1.5'>
-            <div className='w-6 h-6 rounded-md bg-[#F0FDFA] border border-[#CCFBF1] text-[#0D9488] flex items-center justify-center'>
-              <KeyRound size={12} className='text-[#0D9488]' />
-            </div>
-            <span className='text-[10px] font-bold text-[#0F766E] uppercase tracking-wider'>
-              {step === 1 ? 'Pemulihan Akun' : 'Atur Ulang Sandi'}
-            </span>
-          </div>
-          <h2 className='text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight mb-1'>
+        <div className='mb-6 text-left'>
+          <h1 className='font-display text-2xl sm:text-[28px] font-semibold text-[#182220] tracking-tight mb-1.5'>
             {step === 1 ? 'Lupa Kata Sandi?' : 'Buat Kata Sandi Baru'}
-          </h2>
-          <p className='text-xs text-[#64748B] leading-relaxed'>
+          </h1>
+          <p className='text-sm text-[#42524E] leading-relaxed'>
             {step === 1
-              ? 'Masukkan alamat email yang terdaftar untuk melanjutkan pemulihan kata sandi akun Pilluna KB Anda.'
-              : 'Silakan tentukan kata sandi baru yang aman untuk akun Pilluna KB Anda.'}
+              ? 'Masukkan alamat email yang terdaftar untuk memulihkan akses akun Pilluna Anda.'
+              : 'Tentukan kata sandi baru yang aman untuk akun Pilluna Anda.'}
           </p>
         </div>
       )}
@@ -198,9 +189,9 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
       {errorMessage && (
         <div
           role='alert'
-          className='mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2 animate-fade-in'
+          className='mb-4 p-3.5 rounded-xl bg-[#FAF0EC] border border-[#F3DBD3] text-[#A85840] text-xs sm:text-sm font-medium flex items-center gap-2.5'
         >
-          <AlertCircle size={16} className='text-rose-600 shrink-0' />
+          <AlertCircle size={16} className='text-[#C26D53] shrink-0' />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -209,27 +200,25 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
       {successMessage && (
         <div
           role='status'
-          className='mb-3 p-3 rounded-xl bg-[#ecfdf5] border border-[#aff1d0] text-[#166534] text-xs font-semibold flex items-center gap-2 animate-fade-in'
+          className='mb-4 p-3.5 rounded-xl bg-[#E6F2F0] border border-[#D3EAE6] text-[#115E59] text-xs sm:text-sm font-medium flex items-center gap-2.5'
         >
-          <CheckCircle2 size={16} className='text-[#0D9488] shrink-0' />
+          <CheckCircle2 size={16} className='text-[#115E59] shrink-0' />
           <span>{successMessage}</span>
         </div>
       )}
 
       {/* LANGKAH 1: Pengecekan Alamat Email */}
       {step === 1 && (
-        <form onSubmit={handleVerifyEmail} noValidate className='flex flex-col gap-3 sm:gap-3.5'>
+        <form onSubmit={handleVerifyEmail} noValidate className='flex flex-col gap-4'>
           <div>
             <label
               htmlFor='forgot-email'
-              className='text-[11px] sm:text-xs font-bold text-[#0F172A] mb-1 block'
+              className='text-xs font-semibold text-[#182220] mb-1.5 block'
             >
-              Alamat email terdaftar
+              Alamat Email Terdaftar
             </label>
             <div className='relative flex items-center'>
-              <div className='absolute left-2.5 w-7 h-7 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488] pointer-events-none'>
-                <Mail size={13} />
-              </div>
+              <Mail size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 id='forgot-email'
                 type='email'
@@ -240,37 +229,35 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
-                className='w-full min-h-[42px] sm:min-h-[44px] bg-white text-base sm:text-sm text-[#0F172A] rounded-full border border-slate-200 pl-10 pr-3.5 py-2 sm:py-2.5 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+                className='w-full min-h-[44px] bg-white text-base sm:text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-4 py-2.5 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
               />
             </div>
-            <p className='text-[10px] sm:text-[11px] text-[#64748B] mt-1 pl-1'>
+            <p className='text-[11px] text-[#72827E] mt-1.5'>
               Pastikan alamat email sesuai dengan yang digunakan saat mendaftar.
             </p>
           </div>
 
-          <div className='pt-1'>
-            <button
-              type='submit'
-              disabled={loading}
-              className='w-full min-h-[42px] sm:min-h-[44px] py-2.5 px-5 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-full text-xs sm:text-sm font-bold shadow-md shadow-teal-950/20 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50'
-            >
-              {loading ? (
-                <span>Memeriksa Email...</span>
-              ) : (
-                <>
-                  <span>Periksa &amp; Lanjutkan</span>
-                  <ArrowRight size={15} />
-                </>
-              )}
-            </button>
-          </div>
+          <button
+            type='submit'
+            disabled={loading}
+            className='mt-1 w-full min-h-[44px] py-3 px-5 bg-[#115E59] hover:bg-[#0F4C47] text-white rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50'
+          >
+            {loading ? (
+              <span>Memeriksa Email...</span>
+            ) : (
+              <>
+                <span>Periksa &amp; Lanjutkan</span>
+                <ArrowRight size={15} />
+              </>
+            )}
+          </button>
 
-          <div className='mt-2.5 pt-3 border-t border-slate-100 text-center'>
+          <div className='mt-2 text-center'>
             <Link
               to='/auth/login'
-              className='inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] hover:text-[#0F766E] transition-colors cursor-pointer'
+              className='inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#115E59] hover:text-[#0F4C47] transition-colors cursor-pointer py-1'
             >
-              <ArrowLeft size={13} />
+              <ArrowLeft size={14} />
               <span>Kembali ke Halaman Masuk</span>
             </Link>
           </div>
@@ -279,14 +266,14 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
 
       {/* LANGKAH 2: Form Ganti Kata Sandi */}
       {step === 2 && (
-        <form onSubmit={handleResetPassword} noValidate className='flex flex-col gap-3 sm:gap-3.5'>
+        <form onSubmit={handleResetPassword} noValidate className='flex flex-col gap-4'>
           {/* Badge Konfirmasi Email Terverifikasi */}
-          <div className='p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs text-[#0F172A]'>
+          <div className='p-3 rounded-xl bg-white border border-[#E6E1D8] flex items-center justify-between text-xs text-[#182220]'>
             <div className='flex items-center gap-2 overflow-hidden'>
-              <ShieldCheck size={15} className='text-[#0D9488] shrink-0' />
-              <span className='truncate font-medium text-[#64748B]'>
+              <ShieldCheck size={15} className='text-[#115E59] shrink-0' />
+              <span className='truncate font-medium text-[#72827E]'>
                 Email:{' '}
-                <strong className='text-[#0F172A] font-semibold'>{email.trim().toLowerCase()}</strong>
+                <strong className='text-[#182220] font-semibold'>{email.trim().toLowerCase()}</strong>
               </span>
             </div>
             <button
@@ -296,7 +283,7 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
                 setResetToken('');
                 setErrorMessage(null);
               }}
-              className='text-[11px] text-[#0D9488] hover:underline font-bold shrink-0 ml-2 cursor-pointer'
+              className='text-xs text-[#115E59] hover:underline font-semibold shrink-0 ml-2 cursor-pointer py-1'
             >
               Ganti Email
             </button>
@@ -306,14 +293,12 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
           <div>
             <label
               htmlFor='reset-new-password'
-              className='text-[11px] sm:text-xs font-bold text-[#0F172A] mb-1 block'
+              className='text-xs font-semibold text-[#182220] mb-1.5 block'
             >
-              Kata sandi baru
+              Kata Sandi Baru
             </label>
             <div className='relative flex items-center'>
-              <div className='absolute left-2.5 w-7 h-7 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488] pointer-events-none'>
-                <Lock size={13} />
-              </div>
+              <Lock size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 id='reset-new-password'
                 type={showNewPassword ? 'text' : 'password'}
@@ -322,41 +307,41 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
                 onChange={e => setNewPassword(e.target.value)}
                 required
                 autoComplete='new-password'
-                className='w-full min-h-[42px] sm:min-h-[44px] bg-white text-base sm:text-sm text-[#0F172A] rounded-full border border-slate-200 pl-10 pr-10 py-2 sm:py-2.5 outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 transition-all shadow-2xs'
+                className='w-full min-h-[44px] bg-white text-base sm:text-sm text-[#182220] rounded-xl border border-[#E6E1D8] pl-10 pr-11 py-2.5 outline-none focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15 transition-colors placeholder:text-[#A9A295]'
               />
               <button
                 type='button'
                 onClick={() => setShowNewPassword(!showNewPassword)}
-                className='absolute right-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer p-1 active:scale-90 transition-transform'
+                className='absolute right-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#72827E] hover:text-[#182220] cursor-pointer p-1'
                 aria-label={showNewPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
-                {showNewPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
 
             {/* Indikator Kekuatan Sandi */}
             {newPassword.length > 0 && (
-              <div className='mt-1.5 pl-1'>
-                <div className='flex items-center justify-between text-[10px] mb-1'>
-                  <span className='text-[#64748B]'>Kekuatan kata sandi</span>
-                  <span className={`font-bold ${passwordStrength.textColorClass}`}>
+              <div className='mt-2 px-0.5'>
+                <div className='flex items-center justify-between text-[11px] mb-1'>
+                  <span className='text-[#72827E]'>Kekuatan kata sandi</span>
+                  <span className={`font-semibold ${passwordStrength.textColorClass}`}>
                     {passwordStrength.label}
                   </span>
                 </div>
-                <div className='h-1.5 w-full bg-slate-100 rounded-full overflow-hidden flex gap-0.5'>
+                <div className='h-1 w-full bg-[#E6E1D8] rounded-full overflow-hidden flex gap-1'>
                   <div
                     className={`h-full flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 1 ? passwordStrength.colorClass : 'bg-slate-200'
+                      passwordStrength.score >= 1 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                   <div
                     className={`h-full flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 2 ? passwordStrength.colorClass : 'bg-slate-200'
+                      passwordStrength.score >= 2 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                   <div
                     className={`h-full flex-1 rounded-full transition-all duration-300 ${
-                      passwordStrength.score >= 3 ? passwordStrength.colorClass : 'bg-slate-200'
+                      passwordStrength.score >= 3 ? passwordStrength.colorClass : 'bg-[#E6E1D8]'
                     }`}
                   />
                 </div>
@@ -368,14 +353,12 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
           <div>
             <label
               htmlFor='reset-confirm-password'
-              className='text-[11px] sm:text-xs font-bold text-[#0F172A] mb-1 block'
+              className='text-xs font-semibold text-[#182220] mb-1.5 block'
             >
-              Konfirmasi kata sandi baru
+              Konfirmasi Kata Sandi Baru
             </label>
             <div className='relative flex items-center'>
-              <div className='absolute left-2.5 w-7 h-7 rounded-full bg-[#F0FDFA] flex items-center justify-center text-[#0D9488] pointer-events-none'>
-                <Lock size={13} />
-              </div>
+              <Lock size={16} className='absolute left-3.5 text-[#72827E] pointer-events-none' />
               <input
                 id='reset-confirm-password'
                 type={showConfirmPassword ? 'text' : 'password'}
@@ -384,48 +367,46 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
                 onChange={e => setConfirmPassword(e.target.value)}
                 required
                 autoComplete='new-password'
-                className={`w-full min-h-[42px] sm:min-h-[44px] bg-white text-base sm:text-sm text-[#0F172A] rounded-full border pl-10 pr-10 py-2 sm:py-2.5 outline-none transition-all shadow-2xs ${
+                className={`w-full min-h-[44px] bg-white text-base sm:text-sm text-[#182220] rounded-xl border pl-10 pr-11 py-2.5 outline-none transition-colors placeholder:text-[#A9A295] ${
                   isPasswordMismatch
-                    ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-200'
-                    : 'border-slate-200 focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15'
+                    ? 'border-[#C26D53] focus:border-[#C26D53] focus:ring-2 focus:ring-[#C26D53]/15'
+                    : 'border-[#E6E1D8] focus:border-[#115E59] focus:ring-2 focus:ring-[#115E59]/15'
                 }`}
               />
               <button
                 type='button'
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className='absolute right-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer p-1 active:scale-90 transition-transform'
+                className='absolute right-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#72827E] hover:text-[#182220] cursor-pointer p-1'
                 aria-label={showConfirmPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
-                {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
             {isPasswordMismatch && (
-              <p className='text-[10px] sm:text-[11px] text-rose-600 mt-1 pl-1 font-medium'>
+              <p className='text-[11px] text-[#C26D53] mt-1.5 font-medium'>
                 Konfirmasi kata sandi tidak cocok.
               </p>
             )}
           </div>
 
           {/* Tombol Simpan Perubahan */}
-          <div className='pt-1'>
-            <button
-              type='submit'
-              disabled={loading || Boolean(successMessage)}
-              className='w-full min-h-[42px] sm:min-h-[44px] py-2.5 px-5 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-full text-xs sm:text-sm font-bold shadow-md shadow-teal-950/20 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50'
-            >
-              {loading ? (
-                <span>Menyimpan Perubahan...</span>
-              ) : (
-                <>
-                  <span>Simpan Perubahan</span>
-                  <CheckCircle2 size={15} />
-                </>
-              )}
-            </button>
-          </div>
+          <button
+            type='submit'
+            disabled={loading || Boolean(successMessage)}
+            className='mt-1 w-full min-h-[44px] py-3 px-5 bg-[#115E59] hover:bg-[#0F4C47] text-white rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50'
+          >
+            {loading ? (
+              <span>Menyimpan Perubahan...</span>
+            ) : (
+              <>
+                <span>Simpan Perubahan</span>
+                <CheckCircle2 size={15} />
+              </>
+            )}
+          </button>
 
           {/* Link Batal */}
-          <div className='mt-2 text-center'>
+          <div className='mt-1 text-center'>
             <button
               type='button'
               onClick={() => {
@@ -433,7 +414,7 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
                 setResetToken('');
                 setErrorMessage(null);
               }}
-              className='text-xs text-[#64748B] hover:text-[#0F172A] font-medium transition-colors cursor-pointer'
+              className='text-xs text-[#72827E] hover:text-[#182220] font-medium transition-colors cursor-pointer py-1'
             >
               Batal dan ganti email
             </button>

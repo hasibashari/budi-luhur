@@ -21,7 +21,7 @@ export default function AdminMobileBottomNav() {
 
   return (
     <nav
-      className='fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]'
+      className='fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-[#E6E1D8]'
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       aria-label='Navigasi Bawah Admin'
     >
@@ -36,22 +36,22 @@ export default function AdminMobileBottomNav() {
             <Link
               key={item.name}
               to={item.href}
-              className={`flex flex-col items-center justify-center flex-1 min-w-0 max-w-[64px] h-full py-1 px-0.5 sm:px-1 rounded-xl transition-all duration-200 select-none ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 max-w-[72px] h-full py-1 px-1 rounded-xl transition-colors duration-150 select-none ${
                 isActive
-                  ? 'text-teal-700 font-bold'
-                  : 'text-slate-600 hover:text-teal-700 font-medium'
+                  ? 'text-[#115E59] font-semibold'
+                  : 'text-[#72827E] hover:text-[#115E59] font-medium'
               }`}
             >
               <div
-                className={`relative flex items-center justify-center w-8 h-7 sm:w-10 rounded-full transition-all duration-200 ${
-                  isActive ? 'bg-teal-50 text-teal-700 scale-105 shadow-2xs' : 'text-slate-500'
+                className={`relative flex items-center justify-center w-9 h-7 rounded-full transition-colors duration-200 ${
+                  isActive ? 'bg-[#E6F2F0] text-[#115E59]' : 'text-[#72827E]'
                 }`}
               >
-                <Icon size={19} className={isActive ? 'stroke-[2.2]' : 'stroke-[1.75]'} />
+                <Icon size={18} className={isActive ? 'stroke-[2.2]' : 'stroke-[1.75]'} />
               </div>
               <span
-                className={`text-[9px] sm:text-[10px] mt-0.5 tracking-tight truncate max-w-full leading-tight transition-all duration-200 ${
-                  isActive ? 'font-bold text-teal-800' : 'font-medium text-slate-500'
+                className={`text-[10px] mt-0.5 tracking-tight truncate max-w-full leading-tight ${
+                  isActive ? 'font-semibold text-[#115E59]' : 'font-medium text-[#72827E]'
                 }`}
               >
                 {item.name}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { DailyNotesCard } from '../components';
-import { DailyHealthLog } from '../types';
+import { DailyNotesCard } from '../components/DailyNotesCard';
+import { DailyHealthLog } from '../types/notes.types';
 import { getHealthLogsAction, saveHealthLogAction } from '../api/notesRepository';
 
 export default function NotesView() {

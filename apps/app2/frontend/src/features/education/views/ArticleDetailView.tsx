@@ -7,7 +7,7 @@ import {
 } from '../api/educationRepository';
 import { useAuth } from '@/src/features/auth/context/AuthContext';
 import ArticleCard from '../components/ArticleCard';
-import { MarkdownRenderer } from '@/src/shared/components/markdown';
+import MarkdownRenderer from '@/src/shared/components/markdown/MarkdownRenderer';
 import {
   ArrowLeft,
   Clock,

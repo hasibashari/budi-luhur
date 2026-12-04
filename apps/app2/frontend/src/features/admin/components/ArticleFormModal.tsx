@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { UploadCloud, Image as ImageIcon, X } from 'lucide-react';
 import { CrudModalDialog } from '@/src/shared/components/CrudModalDialog';
-import { MarkdownEditor } from '@/src/shared/components/markdown';
+import MarkdownEditor from '@/src/shared/components/markdown/MarkdownEditor';
 import { ArticleCategory } from '../types/admin.types';
 
 export interface ArticleFormData {

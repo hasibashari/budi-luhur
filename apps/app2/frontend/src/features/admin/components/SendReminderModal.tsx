@@ -94,7 +94,7 @@ function SendReminderModalContent({
       {/* Modal Dialog Content */}
       <div
         ref={modalRef}
-        className='relative z-10 w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] sm:max-h-[90vh] overflow-hidden animate-scale-up'
+        className='relative z-10 w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#E6E1D8] flex flex-col max-h-[92dvh] sm:max-h-[90dvh] overflow-hidden animate-scale-up'
         role='dialog'
         aria-modal='true'
       >

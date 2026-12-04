@@ -15,12 +15,12 @@ export interface QuickActionItem {
 export const QUICK_ACTIONS: QuickActionItem[] = [
   {
     id: 'schedule',
-    label: 'Pengingat',
+    label: 'Jadwal',
     sublabel: 'Alarm 20:00',
     href: '/user/schedule',
     icon: Clock,
-    iconBg: 'bg-orange-50 text-orange-600 border border-orange-100',
-    iconColor: '#EA580C',
+    iconBg: 'bg-[#FAF0EC] text-[#C26D53] border border-[#F3DBD3]',
+    iconColor: '#C26D53',
   },
   {
     id: 'history',
@@ -28,8 +28,8 @@ export const QUICK_ACTIONS: QuickActionItem[] = [
     sublabel: 'Blister 28 Pil',
     href: '/user/history',
     icon: CalendarDays,
-    iconBg: 'bg-teal-50 text-teal-600 border border-teal-100',
-    iconColor: '#0D9488',
+    iconBg: 'bg-[#E6F2F0] text-[#115E59] border border-[#D3EAE6]',
+    iconColor: '#115E59',
   },
   {
     id: 'notes',
@@ -37,8 +37,8 @@ export const QUICK_ACTIONS: QuickActionItem[] = [
     sublabel: 'Log Harian',
     href: '/user/notes',
     icon: FileText,
-    iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
-    iconColor: '#059669',
+    iconBg: 'bg-[#E6F2F0] text-[#115E59] border border-[#D3EAE6]',
+    iconColor: '#115E59',
   },
   {
     id: 'education',
@@ -46,8 +46,8 @@ export const QUICK_ACTIONS: QuickActionItem[] = [
     sublabel: 'Panduan Pil',
     href: '/user/education',
     icon: BookOpen,
-    iconBg: 'bg-sky-50 text-sky-600 border border-sky-100',
-    iconColor: '#0284C7',
+    iconBg: 'bg-[#FAF8F5] text-[#42524E] border border-[#E6E1D8]',
+    iconColor: '#42524E',
   },
   {
     id: 'sadari',
@@ -55,8 +55,8 @@ export const QUICK_ACTIONS: QuickActionItem[] = [
     sublabel: 'Periksa Payudara',
     href: '/user/sadari',
     icon: Ribbon,
-    iconBg: 'bg-teal-50/80 text-teal-700 border border-teal-200/60',
-    iconColor: '#0F766E',
+    iconBg: 'bg-[#FAF0EC] text-[#A85840] border border-[#F3DBD3]',
+    iconColor: '#A85840',
   },
 ];
 

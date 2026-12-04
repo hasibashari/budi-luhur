@@ -171,7 +171,7 @@ export function ProfilePhotoUploader({
       {isModalOpen && (
         <div className='fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fade-in'>
           <div
-            className='bg-white rounded-3xl shadow-2xl border border-teal-100 max-w-md w-full p-5 sm:p-6 relative overflow-hidden animate-scale-up max-h-[88dvh] sm:max-h-[90vh] flex flex-col'
+            className='bg-white rounded-3xl shadow-2xl border border-[#E6E1D8] max-w-md w-full p-5 sm:p-6 relative overflow-hidden animate-scale-up max-h-[88dvh] sm:max-h-[90dvh] flex flex-col'
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}

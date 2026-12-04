@@ -78,7 +78,7 @@ export function ScheduleFormModal({
   return (
     <div className='fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-950/40 backdrop-blur-xs animate-fade-in'>
       <div className='absolute inset-0' onClick={() => !isSaving && onClose()} />
-      <div className='relative z-10 w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-teal-100 max-h-[90vh] overflow-y-auto'>
+      <div className='relative z-10 w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#E6E1D8] max-h-[90dvh] overflow-y-auto'>
         {/* Modal Header */}
         <div className='flex items-center justify-between pb-3.5 border-b border-teal-100 mb-4'>
           <div className='flex items-center gap-2.5'>
@@ -99,7 +99,7 @@ export function ScheduleFormModal({
           <button
             type='button'
             onClick={() => !isSaving && onClose()}
-            className='w-7 h-7 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer'
+            className='w-10 h-10 rounded-full bg-[#FAF8F5] text-[#42524E] hover:text-[#182220] flex items-center justify-center transition-colors cursor-pointer shrink-0'
           >
             <X size={15} />
           </button>

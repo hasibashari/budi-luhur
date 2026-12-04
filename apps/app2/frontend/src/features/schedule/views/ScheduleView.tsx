@@ -6,13 +6,10 @@ import { ConfirmDeleteDialog } from '@/src/shared/components/ConfirmDeleteDialog
 import useNotificationPermission from '@/src/shared/hooks/useNotificationPermission';
 import { useDailySchedules } from '../hooks/useDailySchedules';
 import { DailySchedule } from '../types';
-import {
-  ScheduleEmptyState,
-  ScheduleCard,
-  ScheduleFormModal,
-  ScheduleGuideCard,
-  FormState,
-} from '../components';
+import { ScheduleEmptyState } from '../components/ScheduleEmptyState';
+import { ScheduleCard } from '../components/ScheduleCard';
+import { ScheduleFormModal, FormState } from '../components/ScheduleFormModal';
+import { ScheduleGuideCard } from '../components/ScheduleGuideCard';
 
 const DEFAULT_FORM: FormState = {
   title: 'Minum Pil KB',
