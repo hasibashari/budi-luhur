@@ -54,11 +54,11 @@ export const ActiveBlisterStripWidget: React.FC<ActiveBlisterStripWidgetProps> =
   return (
     <Card padding='md' className='border border-[#E6E1D8] bg-white'>
       <div className='mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5'>
-        <div className='flex items-center gap-2.5'>
-          <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D3EAE6] bg-[#E6F2F0] text-[#115E59]'>
+        <div className='flex items-start sm:items-center gap-2.5'>
+          <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D3EAE6] bg-[#E6F2F0] text-[#115E59] mt-0.5 sm:mt-0'>
             <CalendarDays size={18} strokeWidth={1.75} />
           </div>
-          <div>
+          <div className='min-w-0 flex-1'>
             <div className='flex flex-wrap items-center gap-1.5 sm:gap-2'>
               <h3 className='font-display text-sm sm:text-base font-semibold tracking-tight text-[#182220]'>
                 Blister Minggu Ini
@@ -67,56 +67,52 @@ export const ActiveBlisterStripWidget: React.FC<ActiveBlisterStripWidgetProps> =
                 {streakCount} Hari Konsisten
               </Badge>
             </div>
-            <p className='mt-0.5 text-xs text-[#72827E]'>
+            <p className='mt-0.5 text-xs text-[#72827E] leading-snug'>
               Pantau konsumsi pil harian pada minggu berjalan
             </p>
           </div>
         </div>
 
-        <div className='hidden items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-[#FAF8F5] px-3 py-1.5 text-xs text-[#42524E] sm:flex tabular-nums'>
+        <div className='hidden items-center gap-1.5 rounded-lg border border-[#E6E1D8] bg-[#FAF8F5] px-3 py-1.5 text-xs text-[#42524E] sm:flex tabular-nums shrink-0'>
           <Clock size={13} className='text-[#115E59]' />
           <span className='font-semibold text-[#182220]'>20:00 WIB</span>
         </div>
       </div>
 
-      <div className='grid grid-cols-7 gap-1.5 sm:gap-2.5'>
+      <div className='grid grid-cols-7 gap-1 sm:gap-2'>
         {weekDates.map(date => (
           <div
             key={date.dateStr}
-            className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border py-2.5 px-1 transition-colors ${
-              date.isToday ? 'ring-2 ring-[#C26D53] ring-offset-1' : ''
-            } ${
-              date.isRecorded
-                ? 'border-[#115E59] bg-[#115E59] text-white'
-                : date.isMissed
-                  ? 'border-[#F3DBD3] bg-[#FAF0EC] text-[#A85840]'
-                  : date.isFuture
-                    ? 'border-[#EFECE6] bg-[#FAF8F5] text-[#A9A295]'
-                    : 'border-[#E6E1D8] bg-white text-[#42524E]'
-            }`}
+            className='flex flex-col items-center justify-center gap-2 py-1.5 px-0.5'
           >
             <span
-              className={`text-[10px] font-semibold ${
+              className={`text-[10px] sm:text-[11px] font-semibold leading-none ${
                 date.isToday
-                  ? date.isRecorded
-                    ? 'text-[#D3EAE6]'
-                    : 'text-[#C26D53]'
+                  ? 'text-[#C26D53] font-bold'
                   : date.isRecorded
-                    ? 'text-[#D3EAE6]'
-                    : 'text-[#72827E]'
+                    ? 'text-[#115E59]'
+                    : date.isFuture
+                      ? 'text-[#A9A295]'
+                      : 'text-[#72827E]'
               }`}
             >
               {date.dayName}
             </span>
             <div
-              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold tabular-nums ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold tabular-nums transition-colors ${
                 date.isRecorded
-                  ? 'bg-white/20 text-white'
+                  ? 'bg-[#115E59] text-white'
                   : date.isMissed
-                    ? 'bg-[#F3DBD3] text-[#A85840]'
-                    : date.isToday
-                      ? 'bg-[#FAF0EC] text-[#C26D53]'
-                      : 'bg-[#FAF8F5] text-[#42524E]'
+                    ? 'bg-[#FAF0EC] text-[#A85840] border border-[#C26D53]/50'
+                    : date.isFuture
+                      ? 'bg-transparent text-[#A9A295] border border-dashed border-[#D6D0C4]'
+                      : 'bg-[#FAF8F5] text-[#42524E] border border-[#E6E1D8]'
+              } ${
+                date.isToday && !date.isRecorded
+                  ? 'ring-2 ring-[#C26D53] ring-offset-2 ring-offset-white text-[#C26D53] bg-white border-transparent'
+                  : date.isToday && date.isRecorded
+                    ? 'ring-2 ring-[#C26D53] ring-offset-2 ring-offset-white'
+                    : ''
               }`}
             >
               {date.isRecorded ? <Check size={14} strokeWidth={2.75} /> : date.dayNumber}
