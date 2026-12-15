@@ -1,5 +1,5 @@
-// STIKes Budi Luhur unified PWA Service Worker v2
-const CACHE_NAME = 'budi-luhur-portal-v2';
+// STIKes Budi Luhur unified PWA Service Worker v3
+const CACHE_NAME = 'budi-luhur-portal-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [
@@ -87,6 +87,7 @@ self.addEventListener('fetch', (event) => {
   // Skip dynamic API requests, dev socket, and external origins
   if (
     url.pathname.startsWith('/api/') ||
+    url.pathname.includes('/api/') ||
     url.pathname.startsWith('/@vite') ||
     url.pathname.startsWith('/@fs') ||
     url.origin !== self.origin
@@ -145,7 +146,7 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => caches.match(event.request))
+        .catch(async () => (await caches.match(event.request)) || Response.error())
     );
     return;
   }
@@ -161,7 +162,7 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => cachedResponse);
+        .catch(() => cachedResponse || Response.error());
 
       return cachedResponse || fetchPromise;
     })
