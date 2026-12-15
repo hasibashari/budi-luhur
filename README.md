@@ -1,22 +1,23 @@
-# Ekosistem FEMORY - Universitas Budi Luhur
-### Portal Terpadu & Tiga Aplikasi Otonom Pemantauan Tablet Tambah Darah (TTD) Remaja Putri
+# Ekosistem Kesehatan Digital — Universitas Budi Luhur (`v1.1.0`)
 
-Selamat datang di repositori ekosistem **FEMORY Budi Luhur**. Proyek ini merupakan implementasi lanjutan dari aplikasi referensi `fe-tablet` yang telah diduplikasi dan diarsiteki menjadi **tiga aplikasi otonom mandiri** lengkap dengan **Landing Page Portal Utama** untuk navigasi terpadu.
+### Portal Terpadu & Tiga Aplikasi Otonom (FEMORY, Pilluna, TEMANI)
+
+Repositori ini berisi **1 Landing Page Portal Utama** dan **3 aplikasi fullstack otonom** berbasis React 19 + Vite + Express + TypeScript + PostgreSQL (Neon), lengkap dengan dukungan deployment serverless Vercel dan fitur PWA (*Service Worker* & Web Push).
 
 ---
 
 ## 🏛️ Arsitektur Ekosistem
 
-Ekosistem ini terdiri dari 1 Landing Page Portal Utama dan 3 Aplikasi Mandiri yang terisolasi secara penuh di level peramban (*browser storage key*) maupun basis data (*PostgreSQL logical database*):
+Setiap aplikasi berjalan mandiri dan terisolasi penuh di level peramban (*browser storage key*) maupun basis data (*PostgreSQL logical database*):
 
-| Komponen | Tipe | Port Frontend | Port Backend | Database (Neon PG) | Auth Storage Key |
+| Komponen | Nama & Fokus Domain | Port Frontend | Port Backend | Database (Neon PG) | Auth Storage Key |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Landing Portal** | React + Vite + Tailwind v4 | `http://localhost:5170` | - | - | - |
-| **Aplikasi 1** | Fullstack Mandiri | `http://localhost:5173` | `http://localhost:4001` | `fe_tablet_app1` | `app1_auth_token` |
-| **Aplikasi 2** | Fullstack Mandiri | `http://localhost:5174` | `http://localhost:4002` | `fe_tablet_app2` | `app2_auth_token` |
-| **Aplikasi 3** | Fullstack Mandiri | `http://localhost:5175` | `http://localhost:4003` | `fe_tablet_app3` | `app3_auth_token` |
+| **Landing Portal** | Portal Navigasi Utama (`frontend/`) | `http://localhost:5170` | - | - | - |
+| **Aplikasi 1** | **FEMORY** — Pemantauan Tablet Tambah Darah (TTD) Remaja Putri (+ AI Gemini & Buddy Group) | `http://localhost:5173` | `http://localhost:4001` | `fe_tablet_app1` | `app1_auth_token` |
+| **Aplikasi 2** | **Pilluna** — Pemantauan Konsumsi Pil & Catatan Kesehatan Harian (Tanpa AI) | `http://localhost:5174` | `http://localhost:4002` | `fe_tablet_app2` | `app2_auth_token` |
+| **Aplikasi 3** | **TEMANI** — Pemantauan Imunisasi Tetanus Toksoid (TT1–TT5) & Verifikasi Bukti/Sertifikat (Tanpa AI) | `http://localhost:5175` | `http://localhost:4003` | `fe_tablet_app3` | `app3_auth_token` |
 
-> **Catatan Integritas Referensi:** Direktori `fe-tablet/` tetap dipertahankan 100% utuh tanpa perubahan sebagai referensi acuan kode awal.
+> **Catatan Referensi:** Direktori referensi `fe-tablet/` (jika berada di parent directory) tidak dimodifikasi dan dipertahankan sebagai acuan awal.
 
 ---
 
@@ -25,23 +26,27 @@ Ekosistem ini terdiri dari 1 Landing Page Portal Utama dan 3 Aplikasi Mandiri ya
 ```text
 budi-luhur/
 ├── apps/
-│   ├── app1/                     # Aplikasi 1 Otonom
-│   │   ├── frontend/             # React 19 + Vite (Port 5173)
-│   │   └── backend/              # Express + TS (Port 4001, DB: fe_tablet_app1)
-│   ├── app2/                     # Aplikasi 2 Otonom
-│   │   ├── frontend/             # React 19 + Vite (Port 5174)
-│   │   └── backend/              # Express + TS (Port 4002, DB: fe_tablet_app2)
-│   ├── app3/                     # Aplikasi 3 Otonom
-│   │   ├── frontend/             # React 19 + Vite (Port 5175)
-│   │   └── backend/              # Express + TS (Port 4003, DB: fe_tablet_app3)
-│   ├── template-frontend/        # Template Frontend Acuan
-│   └── template-backend/         # Template Backend Acuan
+│   ├── app1/                     # Aplikasi 1: FEMORY
+│   │   ├── api/                  # Entrypoint Vercel Serverless
+│   │   ├── frontend/             # React 19 + Vite + Tailwind (Port 5173)
+│   │   ├── backend/              # Express + TS (Port 4001, DB: fe_tablet_app1)
+│   │   ├── package.json          # Workspace scripts (frontend & backend)
+│   │   └── vercel.json           # Konfigurasi routing & build Vercel
+│   ├── app2/                     # Aplikasi 2: Pilluna
+│   │   ├── api/                  # Entrypoint Vercel Serverless
+│   │   ├── frontend/             # React 19 + Vite + Tailwind (Port 5174)
+│   │   ├── backend/              # Express + TS (Port 4002, DB: fe_tablet_app2)
+│   │   ├── package.json          # Workspace scripts (frontend & backend)
+│   │   └── vercel.json           # Konfigurasi routing & build Vercel
+│   └── app3/                     # Aplikasi 3: TEMANI
+│       ├── api/                  # Entrypoint Vercel Serverless
+│       ├── frontend/             # React 19 + Vite + Tailwind (Port 5175)
+│       ├── backend/              # Express + TS (Port 4003, DB: fe_tablet_app3)
+│       ├── package.json          # Workspace scripts (frontend & backend)
+│       └── vercel.json           # Konfigurasi routing & build Vercel
 ├── frontend/                     # Landing Page Portal Utama (Port 5170)
-├── doc/
-│   ├── PRD.md                    # Product Requirement Document
-│   └── PLAN.md                   # Detailed Implementation Plan
-├── package.json                  # Root Monorepo Orchestration Scripts
-└── README.md                     # Panduan Penggunaan & Operasional
+├── GEMINI.md                     # Pedoman arsitektur proyek
+└── README.md                     # Dokumentasi & panduan operasional
 ```
 
 ---
@@ -50,89 +55,113 @@ budi-luhur/
 
 1. **Node.js**: Versi `20.x` atau lebih baru (`node -v`).
 2. **npm**: Versi `10.x` atau lebih baru (`npm -v`).
-3. **Koneksi Internet**: Untuk sinkronisasi basis data Neon Serverless PostgreSQL dan AI Gemini API.
+3. **Database & Layanan Eksternal**:
+   - **Neon PostgreSQL** (masing-masing `DATABASE_URL` untuk `fe_tablet_app1`, `fe_tablet_app2`, `fe_tablet_app3`).
+   - **SMTP Server** (mis. Gmail App Password) untuk pengiriman email konfirmasi pendaftaran dan pemulihan kata sandi.
+   - **Google Gemini API Key** (khusus `app1` / FEMORY).
+   - **VAPID Keys** untuk Web Push Notifications.
 
 ---
 
-## 🚀 Panduan Memulai Cepat (Quickstart)
+## 🚀 Panduan Instalasi & Menjalankan Proyek
 
-### 1. Inisialisasi & Seeding Database (Sekali Saja)
-Jalankan perintah berikut di root folder `budi-luhur/` untuk menyiapkan skema dan data awal pada ketiga database Neon:
+Karena setiap komponen berdiri sebagai proyek/workspace mandiri (tidak ada root `package.json`), instalasi dan eksekusi dilakukan pada direktori masing-masing.
+
+### 1. Konfigurasi Environment (`.env`)
+
+Salin file `.env.example` menjadi `.env` di setiap frontend dan backend yang akan dijalankan:
+
+- **Portal**: `frontend/.env.example` → `frontend/.env`
+- **Backend App 1–3**: `apps/app{1,2,3}/backend/.env.example` → `apps/app{1,2,3}/backend/.env`
+- **Frontend App 1–3**: `apps/app{1,2,3}/frontend/.env.example` → `apps/app{1,2,3}/frontend/.env`
+
+Variabel penting pada backend:
+- `DATABASE_URL`: Koneksi PostgreSQL Neon untuk masing-masing app.
+- `JWT_SECRET`: Minimal 32 karakter acak (wajib pada `NODE_ENV=production`).
+- `ALLOWED_ORIGINS`: Daftar origin frontend yang diizinkan untuk CORS.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `APP_PUBLIC_URL`: Konfigurasi email verifikasi & reset kata sandi.
+- `VAPID_SUBJECT`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`: Kunci Web Push.
+- `GEMINI_API_KEY` & `GEMINI_MODEL` (**khusus App 1**, default model: `gemini-2.5-flash`).
+
+### 2. Instalasi Dependensi & Inisialisasi Database
+
+Jalankan di masing-masing direktori aplikasi (`apps/app1`, `apps/app2`, `apps/app3`):
 
 ```bash
-# Inisialisasi skema tabel di fe_tablet_app1, fe_tablet_app2, fe_tablet_app3
-npm run db:init:all
-
-# Seeding data pengguna, jadwal, artikel, dan grup sahabat di ketiga DB
-npm run db:seed:all
+# Contoh untuk App 1 (ulangi untuk app2 dan app3)
+cd apps/app1
+npm install
+npm run backend:db:init
+npm run backend:db:seed
 ```
 
-### 2. Menjalankan Seluruh Ekosistem Secara Bersamaan
-Untuk menjalankan Portal Landing Page beserta seluruh 3 backend dan 3 frontend sekaligus:
+Untuk Portal Landing Page:
 
 ```bash
-npm run dev:all
+cd frontend
+npm install
 ```
 
-Setelah dijalankan:
-- Buka Landing Portal: [http://localhost:5170](http://localhost:5170)
-- Aplikasi 1: [http://localhost:5173](http://localhost:5173)
-- Aplikasi 2: [http://localhost:5174](http://localhost:5174)
-- Aplikasi 3: [http://localhost:5175](http://localhost:5175)
+### 3. Menjalankan Server Development
 
-### 3. Menjalankan Komponen Tertentu (Opsi Modular)
-Jika ingin menjalankan komponen secara terpisah:
+Jalankan Portal maupun backend/frontend tiap aplikasi di terminal terpisah:
 
 ```bash
-# Hanya jalankan Portal Landing Page
-npm run dev:portal
+# Portal Landing Page (http://localhost:5170)
+cd frontend && npm run dev
 
-# Hanya jalankan Aplikasi 1 (Frontend + Backend)
-npm run dev:app1
+# App 1 - FEMORY (Backend :4001 | Frontend :5173)
+cd apps/app1 && npm run dev:backend
+cd apps/app1 && npm run dev:frontend
 
-# Hanya jalankan Aplikasi 2 (Frontend + Backend)
-npm run dev:app2
+# App 2 - Pilluna (Backend :4002 | Frontend :5174)
+cd apps/app2 && npm run dev:backend
+cd apps/app2 && npm run dev:frontend
 
-# Hanya jalankan Aplikasi 3 (Frontend + Backend)
-npm run dev:app3
+# App 3 - TEMANI (Backend :4003 | Frontend :5175)
+cd apps/app3 && npm run dev:backend
+cd apps/app3 && npm run dev:frontend
+```
+
+### 4. Build Production
+
+```bash
+# Portal Landing Page
+cd frontend && npm run build
+
+# Masing-masing App (contoh App 1)
+cd apps/app1
+npm run backend:build
+npm run build
 ```
 
 ---
 
 ## 👥 Kredensial Akun Pengujian (Demo)
 
-Setiap aplikasi telah dilengkapi akun bawaan hasil *seeding* mandiri:
+Setiap aplikasi dilengkapi akun bawaan hasil *seeding* mandiri:
 
-### Role Siswi (Remaja Putri)
+### Role Pengguna / Siswi
 - **Email:** `sarah@email.com`
 - **Password:** `password123`
-- *Atau gunakan tombol **Quick Login Siswi** pada halaman masuk.*
-- **Fitur Tersedia:** Hero reminder minum obat, kalender pantau 3-tab, obrolan Sahabat Sehat & Streak Group, konsultasi AI dokter virtual 24/7, modul edukasi anemia, dan profil kesehatan.
 
-### Role Admin (Fasilitator UKS / Puskesmas)
+### Role Admin (Fasilitator UKS / Tenaga Kesehatan)
 - **Email:** `admin@email.com`
 - **Password:** `admin123`
-- *Atau gunakan tombol **Quick Login Admin** pada halaman masuk.*
-- **Fitur Tersedia:** Admin dashboard metrik kepatuhan global, tabel manajemen siswi, modal kirim pengingat WhatsApp, manajemen jadwal minum serentak, CMS edukasi artikel, dan grafik analytics kepatuhan.
 
 ---
 
-## 🛡️ Jaminan Isolasi Sistem & Konfigurasi AI
+## 🛡️ Fitur Utama, Keamanan & Isolasi
 
-1. **Isolasi Database Penuh**:
-   - Data siswi atau pencatatan obat yang dibuat di Aplikasi 1 **tidak akan pernah muncul** di Aplikasi 2 maupun Aplikasi 3 karena masing-masing terhubung ke database Neon terpisah (`fe_tablet_app1`, `fe_tablet_app2`, `fe_tablet_app3`).
-2. **Isolasi Sesi Multi-Tab**:
-   - Pengguna dapat membuka Aplikasi 1 sebagai Siswi pada Tab 1 dan membuka Aplikasi 2 sebagai Admin pada Tab 2 pada peramban yang sama secara bersamaan tanpa saling menimpa token login.
-3. **Isolasi Fitur AI & Pengaturan Model**:
-   - **App 1 (FEMORY):** Dilengkapi fitur Gemini AI (Konsultasi Dokter Virtual 24/7, Pembuatan Draf Artikel Edukasi, dan Smart Reminder Nudge). Model AI dikonfigurasi melalui environment variable `GEMINI_MODEL` di file `.env` (default: `gemini-2.5-flash`), sehingga developer dapat mengganti model tanpa harus mengubah kode sumber. API key hanya berada di sisi backend dan tidak diekspos ke frontend.
-   - **App 2 (Pilluna) & App 3 (TEMANI):** **100% Bebas AI**. Seluruh integrasi, API, dependensi, dan helper Gemini telah dihapus. Pembuatan, pengeditan, dan pengelolaan artikel pada App 2 dan App 3 dilakukan murni melalui form CMS aplikasi tanpa ketergantungan AI.
-4. **Cara Mengganti Model AI App 1**:
-   - Buka `apps/app1/backend/.env`.
-   - Ubah nilai variabel `GEMINI_MODEL`, misalnya:
-     ```env
-     GEMINI_MODEL=gemini-2.5-flash
-     # atau model lain: gemini-1.5-flash, gemini-1.5-pro, gemini-2.5-pro
-     ```
-   - Restart backend App 1 (`npm run dev:app1`). Model baru akan langsung aktif dan divalidasi secara otomatis.
-5. **Build Validated**:
-   - Seluruh modul frontend dan backend telah divalidasi dengan hasil kompilasi bersih 100%.
+1. **Isolasi Database & Sesi Multi-Tab**:
+   - Data antar aplikasi tersimpan di database terpisah (`fe_tablet_app1`, `fe_tablet_app2`, `fe_tablet_app3`) serta memakai storage key berbeda (`app1_auth_token`, `app2_auth_token`, `app3_auth_token`) sehingga pengguna dapat masuk ke beberapa aplikasi sekaligus di peramban yang sama.
+2. **Autentikasi, Verifikasi Email & Rate Limiting**:
+   - Pendaftaran akun baru memerlukan konfirmasi email melalui tautan token JWT berbatas waktu, disertai fitur kirim ulang verifikasi dan pemulihan kata sandi sekali pakai via `Nodemailer`.
+   - Endpoint autentikasi dan konsultasi AI dilindungi `express-rate-limit`.
+3. **Isolasi Fitur AI**:
+   - **App 1 (FEMORY)** menggunakan Google Gemini AI (Konsultasi Asisten Virtual, Draf Artikel Admin, dan Smart Nudge) dengan API key tersimpan aman di backend.
+   - **App 2 (Pilluna)** dan **App 3 (TEMANI)** **100% bebas AI** tanpa dependensi maupun integrasi Gemini.
+4. **Dukungan Offline & Notifikasi (PWA)**:
+   - Setiap frontend dilengkapi *Service Worker* untuk caching aset dan penanganan fetch offline serta integrasi Web Push (`web-push` VAPID).
+5. **Validasi Lampiran Bukti Imunisasi (App 3)**:
+   - Unggahan bukti imunisasi divalidasi berdasarkan *magic bytes* (`JPG`, `PNG`, `WEBP`, `PDF`) dengan batas ukuran maksimal 3 MB.
