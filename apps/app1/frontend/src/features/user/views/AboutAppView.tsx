@@ -22,7 +22,7 @@ export default function AboutAppView() {
             <div className='flex flex-wrap items-center gap-2'>
               <h1 className='text-2xl font-extrabold text-[#1E1F24] tracking-tight'>FEMORY</h1>
               <span className='px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#FCE7F0] text-[#B8285F]'>
-                Versi 1.0.0
+                Versi 1.1.0
               </span>
             </div>
             <p className='text-sm text-[#64748B] mt-1'>
@@ -85,7 +85,7 @@ export default function AboutAppView() {
 
       <div className='flex items-center justify-center gap-1.5 text-xs text-[#94A3B8]'>
         <Info size={13} />
-        <span>FEMORY v1.0.0 • Bagian dari Ekosistem Aplikasi SIBIRU</span>
+        <span>FEMORY v1.1.0 • Bagian dari Ekosistem Aplikasi SIBIRU</span>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 {
   "name": "pilluna-backend-app2",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modular Express.js Backend for Pilluna Ecosystem",
   "type": "module",
   "main": "src/server.ts",
