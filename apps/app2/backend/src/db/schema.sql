@@ -37,6 +37,8 @@ CREATE TABLE users (
     date_of_birth DATE,
     verification_status VARCHAR(50) NOT NULL DEFAULT 'Pending' CHECK(verification_status IN ('Pending', 'Approved', 'Rejected')),
     rejection_reason TEXT,
+    email_verified BOOLEAN NOT NULL DEFAULT true,
+    email_verified_at TIMESTAMP WITH TIME ZONE DEFAULT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

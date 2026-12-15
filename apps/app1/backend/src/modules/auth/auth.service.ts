@@ -2,17 +2,53 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import db from '../../config/database.js';
 import { config } from '../../config/env.js';
+import { MailService } from '../../services/mail.service.js';
 import {
   AuthUser,
   ForgotPasswordDto,
   LoginCredentials,
   RegisterCredentials,
+  ResendVerificationDto,
   ResetPasswordDto,
   UserDbRow,
   UserRole,
+  VerifyEmailDto,
 } from './auth.types.js';
 
 export class AuthService {
+  private static schemaReadyPromise: Promise<void> | null = null;
+
+  private static ensureEmailVerificationSchema(): Promise<void> {
+    if (!AuthService.schemaReadyPromise) {
+      AuthService.schemaReadyPromise = db
+        .query(`
+          ALTER TABLE users
+          ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT true,
+          ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMP WITH TIME ZONE DEFAULT NULL
+        `)
+        .then(() => undefined)
+        .catch(err => {
+          AuthService.schemaReadyPromise = null;
+          throw err;
+        });
+    }
+    return AuthService.schemaReadyPromise;
+  }
+
+  private static async sendEmailVerification(userId: string, email: string, name: string): Promise<void> {
+    const verificationToken = jwt.sign(
+      {
+        id: userId,
+        email,
+        purpose: 'email-verification',
+      },
+      config.jwtSecret,
+      { expiresIn: '24h' } as jwt.SignOptions,
+    );
+    const verifyUrl = `${config.appPublicUrl}/auth/verify-email?token=${encodeURIComponent(verificationToken)}`;
+    await MailService.sendVerificationEmail(email, name, verifyUrl);
+  }
+
   static async login(credentials: LoginCredentials) {
     const normalizedEmail = (credentials.email || '').trim().toLowerCase();
     const password = credentials.password || '';
@@ -22,9 +58,11 @@ export class AuthService {
     }
 
     try {
+      await AuthService.ensureEmailVerificationSchema();
       // 1. Check direct email match
       const res = await db.query<UserDbRow>(
         `SELECT u.id, u.name, u.email, u.password_hash, u.role, u.phone, u.avatar_url, u.gender,
+                u.email_verified,
                 p.friend_code, p.school_or_org, p.hb_level, p.streak_count
          FROM users u
          LEFT JOIN user_profiles p ON u.id = p.user_id
@@ -32,11 +70,16 @@ export class AuthService {
         [normalizedEmail],
       );
       const row = res.rows[0];
-      if (!row) {
+      if (!row || !row.password_hash || !(await bcrypt.compare(password, row.password_hash))) {
         return { success: false, error: 'Email atau password salah.' };
       }
-      if (!row.password_hash || !(await bcrypt.compare(password, row.password_hash))) {
-        return { success: false, error: 'Kata sandi yang Anda masukkan salah.' };
+      if (row.role !== 'admin' && row.email_verified === false) {
+        return {
+          success: false,
+          error: 'Email Anda belum dikonfirmasi. Silakan cek kotak masuk atau folder spam email Anda.',
+          requiresEmailVerification: true,
+          email: row.email,
+        };
       }
       return AuthService.createLoginResult(row);
     } catch (dbErr) {
@@ -110,18 +153,40 @@ export class AuthService {
       return { success: false, error: 'Kata sandi minimal 6 karakter.' };
     }
 
+    await AuthService.ensureEmailVerificationSchema();
     const normalizedEmail = data.email.trim().toLowerCase();
-    const existingRes = await db.query(`SELECT id FROM users WHERE lower(email) = $1`, [
-      normalizedEmail,
-    ]);
+    const cleanName = data.name.trim();
+    const passwordHash = await bcrypt.hash(data.password, 10);
+
+    const existingRes = await db.query<{ id: string; email_verified: boolean }>(
+      `SELECT id, email_verified FROM users WHERE lower(email) = $1`,
+      [normalizedEmail],
+    );
     if (existingRes.rows.length > 0) {
+      const existingUser = existingRes.rows[0];
+      if (existingUser.email_verified !== false) {
+        return {
+          success: false,
+          error: 'Email sudah terdaftar. Silakan masuk menggunakan email tersebut.',
+        };
+      }
+
+      await db.query(
+        `UPDATE users
+         SET name = $1, password_hash = $2, phone = $3, updated_at = CURRENT_TIMESTAMP
+         WHERE id = $4`,
+        [cleanName, passwordHash, data.phone?.trim() || null, existingUser.id],
+      );
+      await AuthService.sendEmailVerification(existingUser.id, normalizedEmail, cleanName);
+
       return {
-        success: false,
-        error: 'Email sudah terdaftar. Silakan masuk menggunakan email tersebut.',
+        success: true,
+        requiresEmailVerification: true,
+        email: normalizedEmail,
+        message: 'Email Anda belum dikonfirmasi. Tautan konfirmasi baru telah dikirim ke email Anda.',
       };
     }
 
-    const cleanName = data.name.trim();
     const cleanTag =
       cleanName
         .toUpperCase()
@@ -132,13 +197,12 @@ export class AuthService {
 
     const newId = `usr_${Date.now().toString().slice(-6)}`;
     const avatarUrl = null;
-    const passwordHash = await bcrypt.hash(data.password, 10);
 
     await db.transaction(async client => {
-      // 1. Insert into users
+      // 1. Insert into users (belum terverifikasi sampai klik link di email)
       await client.query(
-        `INSERT INTO users (id, name, email, password_hash, role, phone, gender, avatar_url)
-         VALUES ($1, $2, $3, $4, 'user', $5, $6, $7)`,
+        `INSERT INTO users (id, name, email, password_hash, role, phone, gender, avatar_url, email_verified, email_verified_at)
+         VALUES ($1, $2, $3, $4, 'user', $5, $6, $7, false, NULL)`,
         [
           newId,
           cleanName,
@@ -159,9 +223,13 @@ export class AuthService {
       );
     });
 
+    await AuthService.sendEmailVerification(newId, normalizedEmail, cleanName);
+
     return {
       success: true,
-      message: 'Pendaftaran akun berhasil! Silakan masuk dengan akun baru Anda.',
+      requiresEmailVerification: true,
+      email: normalizedEmail,
+      message: 'Pendaftaran berhasil! Silakan cek kotak masuk email Anda untuk konfirmasi akun sebelum masuk.',
     };
   }
 
@@ -209,8 +277,8 @@ export class AuthService {
       const user = res.rows[0];
       if (!user) {
         return {
-          success: false,
-          error: 'Alamat email tidak terdaftar dalam sistem. Pastikan akun Anda sudah terdaftar.',
+          success: true,
+          message: 'Jika email terdaftar dalam sistem, tautan pemulihan kata sandi telah dikirim ke email Anda.',
         };
       }
 
@@ -228,11 +296,12 @@ export class AuthService {
         { expiresIn: '15m' } as jwt.SignOptions,
       );
 
+      const resetUrl = `${config.appPublicUrl}/auth/forgot-password?token=${encodeURIComponent(resetToken)}`;
+      await MailService.sendPasswordResetEmail(user.email, user.name, resetUrl);
+
       return {
         success: true,
-        message: 'Alamat email terverifikasi. Silakan masukkan kata sandi baru Anda.',
-        resetToken,
-        email: user.email,
+        message: 'Jika email terdaftar dalam sistem, tautan pemulihan kata sandi telah dikirim ke email Anda.',
       };
     } catch (dbErr) {
       console.error('Database query during forgotPassword failed:', dbErr);
@@ -317,6 +386,79 @@ export class AuthService {
     } catch (dbErr) {
       console.error('Database query during resetPassword failed:', dbErr);
       return { success: false, error: 'Gagal memperbarui kata sandi di sistem.' };
+    }
+  }
+
+  static async verifyEmail(dto: VerifyEmailDto) {
+    const token = (dto.token || '').trim();
+    if (!token) {
+      return { success: false, error: 'Token konfirmasi email tidak ditemukan.' };
+    }
+
+    let payload: { id: string; email: string; purpose?: string };
+    try {
+      payload = jwt.verify(token, config.jwtSecret) as typeof payload;
+    } catch (err: any) {
+      if (err?.name === 'TokenExpiredError') {
+        return { success: false, error: 'Tautan konfirmasi email telah kedaluwarsa. Silakan kirim ulang email konfirmasi.' };
+      }
+      return { success: false, error: 'Tautan konfirmasi email tidak valid.' };
+    }
+
+    if (payload.purpose !== 'email-verification' || !payload.id) {
+      return { success: false, error: 'Token konfirmasi email tidak valid.' };
+    }
+
+    try {
+      await AuthService.ensureEmailVerificationSchema();
+      const res = await db.query<{ id: string }>(
+        `UPDATE users
+         SET email_verified = true,
+             email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP),
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $1
+         RETURNING id`,
+        [payload.id],
+      );
+
+      if (res.rows.length === 0) {
+        return { success: false, error: 'Akun pengguna tidak ditemukan.' };
+      }
+
+      return {
+        success: true,
+        message: 'Email berhasil dikonfirmasi! Silakan masuk menggunakan akun Anda.',
+      };
+    } catch (dbErr) {
+      console.error('Database query during verifyEmail failed:', dbErr);
+      return { success: false, error: 'Gagal mengonfirmasi email saat ini.' };
+    }
+  }
+
+  static async resendVerification(dto: ResendVerificationDto) {
+    const rawEmail = (dto.email || '').trim().toLowerCase();
+    if (!rawEmail) {
+      return { success: false, error: 'Silakan masukkan alamat email Anda.' };
+    }
+
+    try {
+      await AuthService.ensureEmailVerificationSchema();
+      const res = await db.query<{ id: string; name: string; email: string; email_verified: boolean }>(
+        `SELECT id, name, email, email_verified FROM users WHERE lower(email) = $1`,
+        [rawEmail],
+      );
+      const user = res.rows[0];
+      if (user && user.email_verified === false) {
+        await AuthService.sendEmailVerification(user.id, user.email, user.name);
+      }
+
+      return {
+        success: true,
+        message: 'Jika email terdaftar dan belum dikonfirmasi, tautan konfirmasi baru telah dikirim ke email Anda.',
+      };
+    } catch (err) {
+      console.error('resendVerification failed:', err);
+      return { success: false, error: 'Gagal mengirim ulang email konfirmasi saat ini.' };
     }
   }
 }

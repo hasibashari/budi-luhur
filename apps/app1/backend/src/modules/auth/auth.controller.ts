@@ -74,4 +74,32 @@ export class AuthController {
       res.status(500).json({ success: false, error: 'Gagal memperbarui kata sandi baru.' });
     }
   }
+
+  static async verifyEmail(req: Request, res: Response) {
+    try {
+      const result = await AuthService.verifyEmail(req.body);
+      if (!result.success) {
+        res.status(400).json(result);
+        return;
+      }
+      res.json(result);
+    } catch (error: any) {
+      console.error('AuthController.verifyEmail error:', error);
+      res.status(500).json({ success: false, error: 'Gagal memverifikasi email.' });
+    }
+  }
+
+  static async resendVerification(req: Request, res: Response) {
+    try {
+      const result = await AuthService.resendVerification(req.body);
+      if (!result.success) {
+        res.status(400).json(result);
+        return;
+      }
+      res.json(result);
+    } catch (error: any) {
+      console.error('AuthController.resendVerification error:', error);
+      res.status(500).json({ success: false, error: 'Gagal mengirim ulang email konfirmasi.' });
+    }
+  }
 }

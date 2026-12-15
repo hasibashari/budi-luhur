@@ -1,15 +1,47 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import { config } from './config/env.js';
 
 export const app = express();
+
+// Allowed origins for CORS (whitelisting for security with credentials)
+const configuredOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+
+const allowedOrigins = new Set<string>([
+  config.corsOrigin,
+  config.appPublicUrl,
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5170',
+  'http://127.0.0.1:5170',
+  ...configuredOrigins,
+]);
+
+// Security Headers Middleware
+app.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 
 // Middlewares
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile, curl) or any web origin with credentials
       if (!origin) return callback(null, true);
-      return callback(null, true);
+      if (allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+      if (config.nodeEnv !== 'production') {
+        if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+          return callback(null, true);
+        }
+      }
+      return callback(null, false);
     },
     credentials: true,
   }),
@@ -77,9 +109,10 @@ app.use(['/api/v1/notifications', '/v1/notifications'], notificationRoutes);
 // Global Error Handler
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error('Unhandled server error:', err);
+  const isProd = config.nodeEnv === 'production';
   res.status(500).json({
     success: false,
-    error: err.message || 'Internal Server Error',
+    error: isProd ? 'Terjadi kesalahan internal pada server.' : err.message || 'Internal Server Error',
   });
 });
 

@@ -9,3 +9,4 @@ export * from './components/AuthCardLayout';
 export * from './view/LoginView';
 export * from './view/RegisterView';
 export * from './view/ForgotPasswordView';
+export * from './view/VerifyEmailView';

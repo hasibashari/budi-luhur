@@ -183,19 +183,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState(prev => ({ ...prev, isLoading: true }));
       try {
         const res = await apiClient.post('/auth/register', data);
-        const { token, user, redirectTo, isProfileComplete, message } = res.data;
-        if (token && user) {
-          saveSession(token, user);
-          return {
-            success: true,
-            user,
-            redirectTo,
-            isProfileComplete,
-            message,
-          };
-        }
         setState(prev => ({ ...prev, isLoading: false }));
-        return { success: true, message };
+        return {
+          success: true,
+          message: res.data.message,
+        };
       } catch (err: any) {
         setState(prev => ({ ...prev, isLoading: false }));
         return {

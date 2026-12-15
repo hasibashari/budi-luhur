@@ -2,12 +2,12 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthGuard } from '@/src/features/auth/components/AuthGuard';
 import { GuestGuard } from '@/src/features/auth/components/GuestGuard';
-import { LoginView, RegisterView, ForgotPasswordView } from '@/src/features/auth';
+import { LoginView, RegisterView, ForgotPasswordView, VerifyEmailView } from '@/src/features/auth';
 import { SplashView } from '@/src/features/splash';
 import { OnboardingView } from '@/src/features/onboarding';
 
 // User Portal Views
-import { UserLayout, DashboardView, SetupProfileView, ProfileView } from '@/src/features/user';
+import { UserLayout, DashboardView, SetupProfileView, ProfileView, AboutAppView } from '@/src/features/user';
 import { ScheduleView } from '@/src/features/schedule';
 import { HistoryView } from '@/src/features/monitoring';
 import { BuddyView } from '@/src/features/buddy';
@@ -72,6 +72,14 @@ export function AppRoutes() {
           </GuestGuard>
         }
       />
+      <Route
+        path='/auth/verify-email'
+        element={
+          <GuestGuard>
+            <VerifyEmailView />
+          </GuestGuard>
+        }
+      />
 
       {/* Dedicated Setup Profile Route */}
       <Route
@@ -101,6 +109,7 @@ export function AppRoutes() {
         <Route path='education/:id' element={<ArticleDetailView />} />
         <Route path='consultation' element={<ConsultationView />} />
         <Route path='profile' element={<ProfileView />} />
+        <Route path='about' element={<AboutAppView />} />
       </Route>
 
       {/* Protected Admin Portal Routes */}
@@ -120,6 +129,7 @@ export function AppRoutes() {
         <Route path='articles/:id' element={<ArticleDetailView backHref='/admin/articles' />} />
         <Route path='reports' element={<ReportAnalyticsView />} />
         <Route path='profile' element={<AdminProfileView />} />
+        <Route path='about' element={<AboutAppView />} />
       </Route>
 
       {/* Fallback */}

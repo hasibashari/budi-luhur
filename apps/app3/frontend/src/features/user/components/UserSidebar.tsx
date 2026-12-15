@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Home, Calendar, BookOpen, User, LogOut, ShieldCheck } from 'lucide-react';
+import { Home, Calendar, BookOpen, User, LogOut, ShieldCheck, Info } from 'lucide-react';
 import AppSidebar, { NavItem } from '@/src/shared/components/AppSidebar';
 import { Avatar } from '@/src/shared/components/ui/Avatar';
 import { useAuth } from '@/src/features/auth';
@@ -10,6 +10,7 @@ export const USER_NAV_ITEMS: NavItem[] = [
   { name: 'Riwayat TT', href: '/user/imunisasi?tab=riwayat', icon: ShieldCheck },
   { name: 'Edukasi', href: '/user/education', icon: BookOpen },
   { name: 'Profil & Akun', href: '/user/profile', icon: User },
+  { name: 'Tentang Aplikasi', href: '/user/about', icon: Info },
 ];
 
 export default function UserSidebar() {

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Eye, EyeOff, Mail, Lock, ArrowRight, CheckCircle2, AlertCircle, Heart } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import apiClient from '../../../shared/api/client';
 
 export interface LoginFormProps {
   onSwitchTab?: () => void;
@@ -13,6 +14,7 @@ export function LoginForm({ onSwitchTab, hideHeader = false }: LoginFormProps) {
   const [searchParams] = useSearchParams();
   const redirectParam = searchParams.get('redirect');
   const isJustRegistered = searchParams.get('registered') === 'true';
+  const isJustVerified = searchParams.get('verified') === 'true';
   const isJustReset = searchParams.get('reset') === 'true';
 
   const { login } = useAuth();
@@ -21,6 +23,8 @@ export function LoginForm({ onSwitchTab, hideHeader = false }: LoginFormProps) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendInfo, setResendInfo] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successRole, setSuccessRole] = useState<string | null>(null);
 
@@ -38,6 +42,7 @@ export function LoginForm({ onSwitchTab, hideHeader = false }: LoginFormProps) {
 
     setLoading(true);
     setErrorMessage(null);
+    setResendInfo(null);
 
     try {
       const res = await login({
@@ -91,7 +96,17 @@ export function LoginForm({ onSwitchTab, hideHeader = false }: LoginFormProps) {
           className='mb-3 p-3 rounded-xl bg-[#ecfdf5] border border-[#aff1d0] text-[#166534] text-xs font-medium flex items-center gap-2 animate-fade-in'
         >
           <CheckCircle2 size={16} className='text-[#2a6950] shrink-0' />
-          <span>Akun berhasil dibuat! Silakan masuk dengan email dan kata sandi Anda.</span>
+          <span>Pendaftaran berhasil! Silakan cek kotak masuk email Anda untuk konfirmasi sebelum masuk.</span>
+        </div>
+      )}
+
+      {isJustVerified && !errorMessage && !successRole && (
+        <div
+          role='status'
+          className='mb-3 p-3 rounded-xl bg-[#ecfdf5] border border-[#aff1d0] text-[#166534] text-xs font-medium flex items-center gap-2 animate-fade-in'
+        >
+          <CheckCircle2 size={16} className='text-[#2a6950] shrink-0' />
+          <span>Email berhasil dikonfirmasi! Silakan masuk dengan email dan kata sandi Anda.</span>
         </div>
       )}
 
@@ -108,14 +123,46 @@ export function LoginForm({ onSwitchTab, hideHeader = false }: LoginFormProps) {
       {errorMessage && (
         <div
           role='alert'
-          className='mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2 animate-fade-in'
+          className='mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex flex-col gap-2 animate-fade-in'
         >
-          <AlertCircle size={16} className='text-rose-600 shrink-0' />
-          <span>
-            {typeof errorMessage === 'string'
-              ? errorMessage
-              : (errorMessage as any)?.message || JSON.stringify(errorMessage)}
-          </span>
+          <div className='flex items-center gap-2'>
+            <AlertCircle size={16} className='text-rose-600 shrink-0' />
+            <span>
+              {typeof errorMessage === 'string'
+                ? errorMessage
+                : (errorMessage as any)?.message || JSON.stringify(errorMessage)}
+            </span>
+          </div>
+          {typeof errorMessage === 'string' &&
+            errorMessage.toLowerCase().includes('belum dikonfirmasi') &&
+            email.trim() && (
+              <div className='pl-6'>
+                <button
+                  type='button'
+                  disabled={resending}
+                  onClick={async () => {
+                    setResending(true);
+                    setResendInfo(null);
+                    try {
+                      const r = await apiClient.post('/auth/resend-verification', {
+                        email: email.trim(),
+                      });
+                      setResendInfo(r.data?.message || 'Tautan konfirmasi baru telah dikirim.');
+                    } catch {
+                      setResendInfo('Gagal mengirim ulang email konfirmasi.');
+                    } finally {
+                      setResending(false);
+                    }
+                  }}
+                  className='text-xs underline font-bold text-[#aa294d] hover:text-[#8c0f39] disabled:opacity-60'
+                >
+                  {resending ? 'Mengirim ulang...' : 'Kirim ulang email konfirmasi'}
+                </button>
+                {resendInfo && (
+                  <p className='text-xs text-[#166534] mt-1 font-medium'>{resendInfo}</p>
+                )}
+              </div>
+            )}
         </div>
       )}
 

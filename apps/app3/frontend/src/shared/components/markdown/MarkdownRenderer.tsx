@@ -228,17 +228,23 @@ function renderInlineMarkdown(text: string): React.ReactNode {
     } else if (token.startsWith('[') && token.includes('](')) {
       const linkMatch = token.match(/\[([^\]]+)\]\(([^)]+)\)/);
       if (linkMatch) {
-        parts.push(
-          <a
-            key={match.index}
-            href={linkMatch[2]}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='text-[#e11d48] underline font-semibold hover:text-[#be123c]'
-          >
-            {linkMatch[1]}
-          </a>,
-        );
+        const rawHref = linkMatch[2].trim();
+        const isSafeUrl = /^(https?:\/\/|\/(?!\/))/i.test(rawHref);
+        if (isSafeUrl) {
+          parts.push(
+            <a
+              key={match.index}
+              href={rawHref}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-[#e11d48] underline font-semibold hover:text-[#be123c]'
+            >
+              {linkMatch[1]}
+            </a>,
+          );
+        } else {
+          parts.push(linkMatch[1]);
+        }
       }
     }
 

@@ -12,6 +12,7 @@ const OnboardingView = lazy(() => import('@/src/features/onboarding/views/Onboar
 const LoginView = lazy(() => import('@/src/features/auth/view/LoginView'));
 const RegisterView = lazy(() => import('@/src/features/auth/view/RegisterView'));
 const ForgotPasswordView = lazy(() => import('@/src/features/auth/view/ForgotPasswordView'));
+const VerifyEmailView = lazy(() => import('@/src/features/auth/view/VerifyEmailView'));
 
 // User Portal Views (Lazy Loaded)
 const DashboardView = lazy(() => import('@/src/features/dashboard/views/DashboardView'));
@@ -20,6 +21,7 @@ const VerificationStatusView = lazy(
   () => import('@/src/features/user/views/VerificationStatusView'),
 );
 const ProfileView = lazy(() => import('@/src/features/user/views/ProfileView'));
+const AboutAppView = lazy(() => import('@/src/features/user/views/AboutAppView'));
 const ScheduleView = lazy(() => import('@/src/features/schedule/views/ScheduleView'));
 const HistoryView = lazy(() => import('@/src/features/consumption/views/HistoryView'));
 const EducationView = lazy(() => import('@/src/features/education/views/EducationView'));
@@ -108,6 +110,14 @@ export function AppRoutes() {
             </GuestGuard>
           }
         />
+        <Route
+          path='/auth/verify-email'
+          element={
+            <GuestGuard>
+              <VerifyEmailView />
+            </GuestGuard>
+          }
+        />
 
         {/* Dedicated Setup Profile Route */}
         <Route
@@ -147,6 +157,7 @@ export function AppRoutes() {
           <Route path='sadari' element={<SadariView />} />
           <Route path='education/:id' element={<ArticleDetailView />} />
           <Route path='profile' element={<ProfileView />} />
+          <Route path='about' element={<AboutAppView />} />
         </Route>
 
         {/* Protected Admin Portal Routes */}
@@ -167,6 +178,7 @@ export function AppRoutes() {
           <Route path='articles/:id' element={<ArticleDetailView backHref='/admin/articles' />} />
           <Route path='reports' element={<ReportAnalyticsView />} />
           <Route path='profile' element={<AdminProfileView />} />
+          <Route path='about' element={<AboutAppView />} />
         </Route>
 
         {/* Fallback */}

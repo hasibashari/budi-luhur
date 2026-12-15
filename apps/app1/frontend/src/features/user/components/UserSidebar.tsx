@@ -11,6 +11,7 @@ import {
   LogOut,
   Heart,
   ShieldCheck,
+  Info,
 } from 'lucide-react';
 import { Avatar } from '@/src/shared/components/ui/Avatar';
 import { useAuth } from '@/src/features/auth';
@@ -23,6 +24,7 @@ export const USER_NAV_ITEMS = [
   { name: 'Group Buddy', href: '/user/buddy', icon: Flame },
   { name: 'Konsultasi AI', href: '/user/consultation', icon: Bot },
   { name: 'Profil & Akun', href: '/user/profile', icon: User },
+  { name: 'Tentang Aplikasi', href: '/user/about', icon: Info },
 ];
 
 export default function UserSidebar() {

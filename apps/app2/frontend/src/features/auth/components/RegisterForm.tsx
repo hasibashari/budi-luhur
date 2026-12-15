@@ -117,24 +117,17 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
       });
 
       if (res.success) {
-        if (res.user && res.redirectTo) {
-          setSuccessMessage('Akun Anda aktif. Mengarahkan ke pengaturan awal...');
-          setTimeout(() => {
-            navigate(res.redirectTo || '/user/setup', { replace: true });
-          }, 500);
-        } else {
-          setSuccessMessage(
-            res.message ||
-              'Pendaftaran berhasil! Akun Anda siap digunakan. Mengalihkan ke halaman Masuk...',
-          );
-          setTimeout(() => {
-            if (onSwitchTab) {
-              onSwitchTab();
-            } else {
-              navigate('/auth/login?registered=true');
-            }
-          }, 1200);
-        }
+        setSuccessMessage(
+          res.message ||
+            'Pendaftaran berhasil! Silakan cek kotak masuk email Anda untuk konfirmasi akun sebelum masuk.',
+        );
+        setTimeout(() => {
+          if (onSwitchTab) {
+            onSwitchTab();
+          } else {
+            navigate('/auth/login?registered=true');
+          }
+        }, 2500);
       } else {
         setErrorMessage(res.error || 'Gagal mendaftarkan akun. Silakan coba lagi.');
       }

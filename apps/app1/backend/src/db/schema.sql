@@ -38,6 +38,8 @@ CREATE TABLE users (
     avatar_url TEXT,
     gender VARCHAR(20) DEFAULT 'Perempuan' CHECK(gender IN ('Perempuan', 'Laki-laki')),
     date_of_birth DATE,
+    email_verified BOOLEAN NOT NULL DEFAULT true,
+    email_verified_at TIMESTAMP WITH TIME ZONE DEFAULT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

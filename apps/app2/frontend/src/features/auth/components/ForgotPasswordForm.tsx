@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import {
   Mail,
   Lock,
@@ -63,6 +63,7 @@ function getPasswordStrength(pwd: string): PasswordStrength {
 
 export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormProps) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { verifyResetEmail, resetPassword } = useAuth();
 
   // Multi-step flow: 1 = Email check, 2 = Set new password
@@ -71,6 +72,14 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
   // Form states
   const [email, setEmail] = useState('');
   const [resetToken, setResetToken] = useState('');
+
+  useEffect(() => {
+    const tokenFromUrl = searchParams.get('token');
+    if (tokenFromUrl) {
+      setResetToken(tokenFromUrl);
+      setStep(2);
+    }
+  }, [searchParams]);
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -103,17 +112,25 @@ export function ForgotPasswordForm({ hideHeader = false }: ForgotPasswordFormPro
 
     setLoading(true);
     setErrorMessage(null);
+    setSuccessMessage(null);
 
     try {
       const res = await verifyResetEmail(cleanEmail);
-      if (res.success && res.resetToken) {
-        setResetToken(res.resetToken);
-        setStep(2);
+      if (res.success) {
+        if (res.resetToken) {
+          setResetToken(res.resetToken);
+          setStep(2);
+        } else {
+          setSuccessMessage(
+            res.message ||
+              'Jika email terdaftar dalam sistem, tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa inbox atau folder spam.',
+          );
+        }
       } else {
-        setErrorMessage(res.error || 'Alamat email tidak terdaftar dalam sistem.');
+        setErrorMessage(res.error || 'Gagal memproses permintaan pemulihan kata sandi.');
       }
     } catch {
-      setErrorMessage('Terjadi kendala saat memeriksa email. Silakan coba kembali.');
+      setErrorMessage('Terjadi kendala saat mengirim email pemulihan. Silakan coba kembali.');
     } finally {
       setLoading(false);
     }

@@ -32,6 +32,14 @@ export interface ResetPasswordDto {
   confirmPassword?: string;
 }
 
+export interface VerifyEmailDto {
+  token: string;
+}
+
+export interface ResendVerificationDto {
+  email: string;
+}
+
 export interface RegisterCredentials {
   name: string;
   email: string;
@@ -54,4 +62,5 @@ export interface UserDbRow {
   streak_count: number | null;
   verification_status?: VerificationStatus | null;
   rejection_reason?: string | null;
+  email_verified?: boolean;
 }

@@ -22,6 +22,13 @@ export const config = {
     return (process.env.APP1_GEMINI_MODEL || process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
   },
   nodeEnv: process.env.NODE_ENV || 'development',
+  appPublicUrl: (process.env.APP1_PUBLIC_URL || process.env.APP_PUBLIC_URL || 'http://localhost:5173').replace(/\/+$/, ''),
+  smtpHost: process.env.SMTP_HOST || '',
+  smtpPort: parseInt(process.env.SMTP_PORT || '587', 10),
+  smtpSecure: process.env.SMTP_SECURE === 'true',
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  mailFrom: process.env.MAIL_FROM || process.env.SMTP_USER || 'no-reply@budiluhur.ac.id',
   vapidSubject: process.env.VAPID_SUBJECT || '',
   vapidPublicKey: process.env.VAPID_PUBLIC_KEY || '',
   vapidPrivateKey: process.env.VAPID_PRIVATE_KEY || '',

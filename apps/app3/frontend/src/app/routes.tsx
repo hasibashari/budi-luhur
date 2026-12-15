@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthGuard } from '@/src/features/auth/components/AuthGuard';
 import { GuestGuard } from '@/src/features/auth/components/GuestGuard';
-import { LoginView, RegisterView, ForgotPasswordView, useAuth } from '@/src/features/auth';
+import { LoginView, RegisterView, ForgotPasswordView, VerifyEmailView, useAuth } from '@/src/features/auth';
 import { OnboardingView, OnboardingScreenView } from '@/src/features/onboarding';
 
 // User Portal Core
@@ -12,6 +12,7 @@ import { DashboardView } from '@/src/features/dashboard';
 // Dynamic User Portal Views (Code-Split)
 const SetupProfileView = lazy(() => import('@/src/features/user/views/SetupProfileView'));
 const ProfileView = lazy(() => import('@/src/features/user/views/ProfileView'));
+const AboutAppView = lazy(() => import('@/src/features/user/views/AboutAppView'));
 const ScheduleView = lazy(() => import('@/src/features/schedule/views/ScheduleView'));
 const HistoryView = lazy(() => import('@/src/features/history/views/HistoryView'));
 const EducationView = lazy(() => import('@/src/features/education/views/EducationView'));
@@ -100,6 +101,14 @@ export function AppRoutes() {
             </GuestGuard>
           }
         />
+        <Route
+          path='/auth/verify-email'
+          element={
+            <GuestGuard>
+              <VerifyEmailView />
+            </GuestGuard>
+          }
+        />
 
         {/* Dedicated Setup Profile Route */}
         <Route
@@ -130,6 +139,7 @@ export function AppRoutes() {
           <Route path='education/:id' element={<ArticleDetailView />} />
           <Route path='consultation' element={<Navigate to='/user/dashboard' replace />} />
           <Route path='profile' element={<ProfileView />} />
+          <Route path='about' element={<AboutAppView />} />
         </Route>
 
         {/* Protected Admin Portal Routes */}
@@ -150,6 +160,7 @@ export function AppRoutes() {
           <Route path='articles/:id' element={<ArticleDetailView backHref='/admin/articles' />} />
           <Route path='reports' element={<ReportAnalyticsView />} />
           <Route path='profile' element={<AdminProfileView />} />
+          <Route path='about' element={<AboutAppView />} />
         </Route>
 
         {/* Catch-all: redirect to / */}

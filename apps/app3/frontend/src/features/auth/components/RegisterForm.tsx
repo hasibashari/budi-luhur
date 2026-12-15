@@ -133,7 +133,7 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
       if (res.success) {
         setSuccessMessage(
           res.message ||
-            'Pendaftaran berhasil! Akun siap digunakan. Mengalihkan ke halaman Masuk...',
+            'Pendaftaran berhasil! Silakan cek kotak masuk email Anda untuk konfirmasi akun sebelum masuk.',
         );
         setTimeout(() => {
           if (onSwitchTab) {
@@ -141,7 +141,7 @@ export function RegisterForm({ onSwitchTab, hideHeader = false }: RegisterFormPr
           } else {
             navigate('/auth/login?registered=true');
           }
-        }, 1600);
+        }, 2500);
       } else {
         setErrorMessage(res.error || 'Gagal membuat akun. Silakan coba lagi.');
       }
